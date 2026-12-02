@@ -73,6 +73,7 @@ See `src/theme.js`, which is copied from the mockup. Key ones:
 - Hotspots are real `<button>`s and are reachable with Tab in a sensible order (left → right).
 - Escape closes the panel.
 - 2D fallback (`FallbackList`) lists every section with the same content. It's shown when the visitor presses "Skip 3D", when WebGL is unavailable, or on narrow screens (< 700px) by default.
+- Responsive 3D (700px and up): presets are framed for the 1440×900 mockup. On other viewports the camera keeps that framing when it fits, otherwise widens and pans so the subject stays visible beside the panel (`CameraRig.jsx`). In portrait the panel is a bottom sheet (max 48% height) and the scene is framed above it; on short landscape screens the panel uses the full height. Touch screens show "Tap a glowing object to explore".
 - Text contrast ≥ 4.5:1 in both themes.
 
 ## 7. Performance budgets

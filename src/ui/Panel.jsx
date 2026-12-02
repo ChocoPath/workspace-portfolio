@@ -1,9 +1,11 @@
+import { forwardRef } from 'react';
 import SectionContent from './SectionContent.jsx';
 
-export default function Panel({ section, item, onItem, onClose }) {
+// The ref lets CameraRig frame the scene around the panel.
+const Panel = forwardRef(function Panel({ section, item, onItem, onClose }, ref) {
   if (!section) return null;
   return (
-    <aside className="panel" aria-label={`${section.label} preview`}>
+    <aside ref={ref} className="panel" aria-label={`${section.label} preview`}>
       <div className="panel-top">
         <span className="panel-eyebrow">{section.object}</span>
         <button type="button" className="panel-close" aria-label="Close preview" onClick={onClose}>
@@ -22,4 +24,6 @@ export default function Panel({ section, item, onItem, onClose }) {
       </div>
     </aside>
   );
-}
+});
+
+export default Panel;

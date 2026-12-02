@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import Room from './scene/Room.jsx';
-import CameraRig from './scene/CameraRig.jsx';
+import CameraRig, { DESIGN } from './scene/CameraRig.jsx';
 import Hotspot from './scene/Hotspot.jsx';
 import MacScreen from './scene/MacScreen.jsx';
 import { ThemeFade } from './scene/themeFade.jsx';
@@ -65,6 +65,7 @@ export default function App() {
   const theme = night ? themes.night : themes.day;
   const active = sections.find((s) => s.id === activeId) ?? null;
   const preset = active?.camera ?? overview;
+  const panelRef = useRef(null);
 
   // Expose theme tokens to CSS.
   useEffect(() => {
@@ -121,16 +122,22 @@ export default function App() {
   }
 
   return (
-    <div className="app">
+    <div className={`app${active ? ' has-panel' : ''}`}>
       <Canvas
         shadows
         flat
         dpr={[1, 2]}
-        camera={{ position: overview.position, fov: 40 }}
+        camera={{ position: overview.position, fov: DESIGN.fov }}
         onPointerMissed={close}
         style={{ background: theme.wall, transition: reducedMotion ? 'none' : 'background-color 0.6s' }}
       >
-        <CameraRig preset={preset} parallax={!active || !active.camera} reducedMotion={reducedMotion} />
+        <CameraRig
+          preset={preset}
+          kind={active?.camera ? 'section' : 'overview'}
+          panelRef={panelRef}
+          parallax={!active || !active.camera}
+          reducedMotion={reducedMotion}
+        />
         <ThemeFade night={night} reduced={reducedMotion}>
           <Room
             activeId={activeId}
@@ -147,8 +154,12 @@ export default function App() {
       </Canvas>
 
       <Header soundOn={soundOn} onToggleSound={() => setSoundOn((v) => !v)} onSkip={() => setSkipped(true)} />
-      <Panel section={active} item={item} onItem={setItem} onClose={close} />
-      <div className="hint">Click a glowing object to explore · Move your mouse to look around</div>
+      <Panel ref={panelRef} section={active} item={item} onItem={setItem} onClose={close} />
+      <div className="hint">
+        {/* Touch screens get tap wording (styles.css swaps these on hover: none). */}
+        <span className="hint-pointer">Click a glowing object to explore · Move your mouse to look around</span>
+        <span className="hint-touch">Tap a glowing object to explore</span>
+      </div>
     </div>
   );
 }
