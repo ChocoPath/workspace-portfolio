@@ -6,17 +6,25 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { RoundedBox } from '@react-three/drei';
-import { props } from '../theme.js';
+import { props, themes } from '../theme.js';
 import { skills, sideProjects } from '../data/sections.js';
+import { useThemeColor, useThemeMix, useThemeNumber } from './themeFade.jsx';
 
 // The Mac's display area, shared with MacScreen.jsx so the desktop UI lines up with the glass.
 export const SCREEN = { position: [0, 3.01, -1.825], width: 3.4, height: 1.31 };
 
-function Box({ args, color, emissive, emissiveIntensity = 0, ...rest }) {
+// `color` is a fixed colour; `token` is a theme token (e.g. 'desk') that fades with day/night.
+function Box({ args, color, token, emissive, emissiveIntensity = 0, ...rest }) {
+  const material = useThemeColor(token);
   return (
     <mesh castShadow receiveShadow {...rest}>
       <boxGeometry args={args} />
-      <meshStandardMaterial color={color} emissive={emissive ?? '#000000'} emissiveIntensity={emissiveIntensity} />
+      <meshStandardMaterial
+        ref={material}
+        color={token ? undefined : color}
+        emissive={emissive ?? '#000000'}
+        emissiveIntensity={emissiveIntensity}
+      />
     </mesh>
   );
 }
@@ -197,7 +205,14 @@ function Corkboard({ item, reduced, onOpen }) {
   );
 }
 
-function Window({ theme }) {
+function Window({ onToggle }) {
+  const sky = useThemeColor('sky');
+  const orb = useThemeColor('orb');
+  const hillsMat = useThemeColor('hills');
+  const starMat = useMemo(() => new THREE.MeshBasicMaterial({ color: props.star, transparent: true }), []);
+  useEffect(() => () => starMat.dispose(), [starMat]);
+  useThemeNumber('starOpacity', (v) => (starMat.opacity = v));
+
   const hills = useMemo(() => {
     const s = new THREE.Shape();
     const pts = [
@@ -222,40 +237,40 @@ function Window({ theme }) {
     [0.98, -0.2, 0.02],
   ];
   return (
-    <group name="lighting" position={[4.24, 4.6, -2.45]}>
-      <Box args={[2.94, 2.57, 0.06]} color={theme.frame} />
+    // Clicking the window toggles day and night (same as its hotspot).
+    <group name="lighting" position={[4.24, 4.6, -2.45]} {...clickable(onToggle)}>
+      <Box args={[2.94, 2.57, 0.06]} token="frame" />
       <mesh position={[0, 0, 0.04]}>
         <planeGeometry args={[2.66, 2.29]} />
-        <meshBasicMaterial color={theme.sky} />
+        <meshBasicMaterial ref={sky} />
       </mesh>
       {stars.map(([sx, sy, r], i) => (
-        <mesh key={i} position={[sx, sy, 0.045]}>
+        <mesh key={i} position={[sx, sy, 0.045]} material={starMat}>
           <circleGeometry args={[r, 8]} />
-          <meshBasicMaterial color={props.star} transparent opacity={theme.starOpacity} />
         </mesh>
       ))}
       <mesh position={[0.69, 0.59, 0.05]}>
         <circleGeometry args={[0.26, 32]} />
-        <meshBasicMaterial color={theme.orb} />
+        <meshBasicMaterial ref={orb} />
       </mesh>
       <mesh geometry={hills} position={[0, 0, 0.05]}>
-        <meshBasicMaterial color={theme.hills} />
+        <meshBasicMaterial ref={hillsMat} />
       </mesh>
-      <Box args={[0.08, 2.29, 0.08]} position={[0, 0, 0.06]} color={theme.frame} />
-      <Box args={[2.66, 0.08, 0.08]} position={[0, 0, 0.06]} color={theme.frame} />
+      <Box args={[0.08, 2.29, 0.08]} position={[0, 0, 0.06]} token="frame" />
+      <Box args={[2.66, 0.08, 0.08]} position={[0, 0, 0.06]} token="frame" />
     </group>
   );
 }
 
-function Desk({ theme }) {
+function Desk() {
   return (
     <group>
-      <Box args={[8.6, 0.12, 2.4]} position={[0, 1.5, -1.2]} color={theme.desk} />
-      <Box args={[8.3, 0.3, 0.1]} position={[0, 1.3, 0.0]} color={theme.deskFront} />
-      <Box args={[0.2, 1.45, 0.2]} position={[-3.9, 0.72, -0.2]} color={theme.deskFront} />
-      <Box args={[0.2, 1.45, 0.2]} position={[3.9, 0.72, -0.2]} color={theme.deskFront} />
-      <Box args={[0.2, 1.45, 0.2]} position={[-3.9, 0.72, -2.2]} color={theme.deskFront} />
-      <Box args={[0.2, 1.45, 0.2]} position={[3.9, 0.72, -2.2]} color={theme.deskFront} />
+      <Box args={[8.6, 0.12, 2.4]} position={[0, 1.5, -1.2]} token="desk" />
+      <Box args={[8.3, 0.3, 0.1]} position={[0, 1.3, 0.0]} token="deskFront" />
+      <Box args={[0.2, 1.45, 0.2]} position={[-3.9, 0.72, -0.2]} token="deskFront" />
+      <Box args={[0.2, 1.45, 0.2]} position={[3.9, 0.72, -0.2]} token="deskFront" />
+      <Box args={[0.2, 1.45, 0.2]} position={[-3.9, 0.72, -2.2]} token="deskFront" />
+      <Box args={[0.2, 1.45, 0.2]} position={[3.9, 0.72, -2.2]} token="deskFront" />
     </group>
   );
 }
@@ -280,8 +295,14 @@ function useGradient(from, to) {
   return tex;
 }
 
-function Mac({ theme }) {
-  const wallpaper = useGradient(theme.wallpaperA, theme.wallpaperB);
+function Mac() {
+  // Night and day wallpapers, crossfaded (mostly hidden behind the HTML desktop in MacScreen.jsx).
+  const nightWall = useGradient(themes.night.wallpaperA, themes.night.wallpaperB);
+  const dayWall = useGradient(themes.day.wallpaperA, themes.day.wallpaperB);
+  const dayMat = useRef(null);
+  const glow = useRef(null);
+  useThemeMix((t) => dayMat.current && (dayMat.current.opacity = t));
+  useThemeNumber('screenGlow', (v) => glow.current && (glow.current.intensity = v));
   // Proportions follow the mockup: 3.6 wide, 1.76 tall (body + chin).
   return (
     <group name="projects">
@@ -293,16 +314,22 @@ function Mac({ theme }) {
       {/* Wallpaper behind the desktop UI (MacScreen.jsx); shows if the HTML is hidden. */}
       <mesh position={SCREEN.position}>
         <planeGeometry args={[SCREEN.width, SCREEN.height]} />
-        <meshBasicMaterial map={wallpaper} toneMapped={false} />
+        <meshBasicMaterial map={nightWall} toneMapped={false} />
       </mesh>
-      <pointLight position={[0, 3.0, -0.9]} color={props.screenGlow} intensity={theme.screenGlow} distance={7} />
+      <mesh position={[SCREEN.position[0], SCREEN.position[1], SCREEN.position[2] + 0.001]}>
+        <planeGeometry args={[SCREEN.width, SCREEN.height]} />
+        <meshBasicMaterial ref={dayMat} map={dayWall} toneMapped={false} transparent />
+      </mesh>
+      <pointLight ref={glow} position={[0, 3.0, -0.9]} color={props.screenGlow} distance={7} />
       <Box args={[2.16, 0.04, 0.55]} position={[0, 1.58, -0.85]} color={props.macBody} />
       <Box args={[0.4, 0.03, 0.45]} position={[1.44, 1.57, -0.85]} color={props.macBody} />
     </group>
   );
 }
 
-function Lamp({ theme }) {
+function Lamp() {
+  const light = useRef(null);
+  useThemeNumber('lamp', (v) => light.current && (light.current.intensity = v));
   // Points in the lamp's local space, origin at the base (x, y only).
   const elbow = [0.31, 1.03];
   const joint = [0.88, 1.32];
@@ -325,9 +352,9 @@ function Lamp({ theme }) {
         <meshBasicMaterial color={props.bulb} toneMapped={false} />
       </mesh>
       <pointLight
+        ref={light}
         position={[bulb[0] + 0.05, bulb[1] - 0.15, 0.1]}
         color={props.lampLight}
-        intensity={theme.lamp}
         distance={9}
         castShadow
       />
@@ -383,49 +410,58 @@ function DeskItems({ activeId, reduced, onOpen }) {
   );
 }
 
-function Chair({ theme }) {
+function Chair() {
+  const outer = useThemeColor('chair');
+  const inner = useThemeColor('chairInner');
   // Back of the chair in the foreground, cropped by the bottom of the frame.
   return (
     <group position={[0, 0.47, 4]}>
       <RoundedBox args={[1.02, 1.6, 0.2]} radius={0.09} smoothness={4}>
-        <meshStandardMaterial color={theme.chair} />
+        <meshStandardMaterial ref={outer} />
       </RoundedBox>
       <RoundedBox args={[0.78, 1.5, 0.04]} radius={0.015} position={[0, -0.05, 0.1]} smoothness={2}>
-        <meshStandardMaterial color={theme.chairInner} />
+        <meshStandardMaterial ref={inner} />
       </RoundedBox>
     </group>
   );
 }
 
-export default function Room({ theme, activeId, item, reducedMotion, onOpen }) {
+export default function Room({ activeId, item, reducedMotion, onOpen, onToggleNight }) {
+  const ambient = useRef(null);
+  const sun = useRef(null);
+  useThemeNumber('ambient', (v) => ambient.current && (ambient.current.intensity = v));
+  useThemeNumber('sun', (v) => sun.current && (sun.current.intensity = v));
+  const wallMat = useThemeColor('wall');
+  const floorMat = useThemeColor('floor');
+  const rugMat = useThemeColor('rug');
   const about = activeId === 'about' ? item : null;
   const wall = activeId === 'wall' ? item : null;
   return (
     <group>
-      <ambientLight intensity={theme.ambient} />
-      <directionalLight position={[6, 8, 4]} intensity={theme.sun} castShadow />
+      <ambientLight ref={ambient} />
+      <directionalLight ref={sun} position={[6, 8, 4]} castShadow />
 
       <mesh position={[0, 4, -2.5]} receiveShadow>
         <planeGeometry args={[18, 9]} />
-        <meshStandardMaterial color={theme.wall} />
+        <meshStandardMaterial ref={wallMat} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[18, 14]} />
-        <meshStandardMaterial color={theme.floor} />
+        <meshStandardMaterial ref={floorMat} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0.63]} scale={[1, 0.55, 1]}>
         <circleGeometry args={[3.6, 48]} />
-        <meshStandardMaterial color={theme.rug} />
+        <meshStandardMaterial ref={rugMat} />
       </mesh>
 
       <Bookshelf item={about} reduced={reducedMotion} onOpen={onOpen} />
       <Corkboard item={wall} reduced={reducedMotion} onOpen={onOpen} />
-      <Window theme={theme} />
-      <Desk theme={theme} />
-      <Mac theme={theme} />
-      <Lamp theme={theme} />
+      <Window onToggle={onToggleNight} />
+      <Desk />
+      <Mac />
+      <Lamp />
       <DeskItems activeId={activeId} reduced={reducedMotion} onOpen={onOpen} />
-      <Chair theme={theme} />
+      <Chair />
     </group>
   );
 }

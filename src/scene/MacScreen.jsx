@@ -4,7 +4,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { Html } from '@react-three/drei';
 import { SCREEN } from './Room.jsx';
 import { projects, caseStudies, playground, resume, desktopIcons } from '../data/sections.js';
-import { props, desktop } from '../theme.js';
+import { props, desktop, themes } from '../theme.js';
 
 // Desktop size in CSS px. drei's <Html transform> draws 40 CSS px per world unit,
 // so SCALE shrinks the desktop to exactly cover the screen.
@@ -98,7 +98,7 @@ function Placeholder({ link, label, children }) {
 
 // Rendered inside <Html>, which has its own React root, so effects here run after the
 // desktop's DOM has updated (e.g. after `inert` is removed).
-function Desktop({ theme, active, onActivate }) {
+function Desktop({ theme, night, active, onActivate }) {
   const region = useRef(null);
   // Opening the section moves focus into the desktop, so keyboard users land on the icons.
   useEffect(() => {
@@ -202,8 +202,11 @@ function Desktop({ theme, active, onActivate }) {
   const vars = {
     width: W,
     height: H,
-    '--wall-a': theme.wallpaperA,
-    '--wall-b': theme.wallpaperB,
+    // Both wallpapers are drawn; the day one fades in over the night one (styles.css).
+    '--night-a': themes.night.wallpaperA,
+    '--night-b': themes.night.wallpaperB,
+    '--day-a': themes.day.wallpaperA,
+    '--day-b': themes.day.wallpaperB,
     '--menu-text': desktop.menuText,
     '--win-bg': theme.winBg,
     '--win-bar': theme.winBar,
@@ -216,7 +219,7 @@ function Desktop({ theme, active, onActivate }) {
     <>
       {/* In the overview the desktop is a picture: not focusable, and a click opens the section. */}
       <div
-        className={`mac${active ? ' is-active' : ''}`}
+        className={`mac${active ? ' is-active' : ''}${night ? '' : ' is-day'}`}
         style={vars}
         onClick={(e) => {
           // Keep clicks (and double-clicks, below) from reaching the canvas, where they'd count

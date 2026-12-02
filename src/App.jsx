@@ -4,6 +4,7 @@ import Room from './scene/Room.jsx';
 import CameraRig from './scene/CameraRig.jsx';
 import Hotspot from './scene/Hotspot.jsx';
 import MacScreen from './scene/MacScreen.jsx';
+import { ThemeFade } from './scene/themeFade.jsx';
 import Header from './ui/Header.jsx';
 import Panel from './ui/Panel.jsx';
 import FallbackList from './ui/FallbackList.jsx';
@@ -107,11 +108,19 @@ export default function App() {
         dpr={[1, 2]}
         camera={{ position: overview.position, fov: 40 }}
         onPointerMissed={close}
-        style={{ background: theme.wall }}
+        style={{ background: theme.wall, transition: reducedMotion ? 'none' : 'background-color 0.6s' }}
       >
         <CameraRig preset={preset} parallax={!active || !active.camera} reducedMotion={reducedMotion} />
-        <Room theme={theme} activeId={activeId} item={item} reducedMotion={reducedMotion} onOpen={openItem} />
-        <MacScreen theme={theme} active={activeId === 'projects'} onActivate={() => select('projects')} />
+        <ThemeFade night={night} reduced={reducedMotion}>
+          <Room
+            activeId={activeId}
+            item={item}
+            reducedMotion={reducedMotion}
+            onOpen={openItem}
+            onToggleNight={() => select('lighting')}
+          />
+        </ThemeFade>
+        <MacScreen theme={theme} night={night} active={activeId === 'projects'} onActivate={() => select('projects')} />
         {sections.map((s) => (
           <Hotspot key={s.id} section={s} active={s.id === activeId} onSelect={select} />
         ))}
