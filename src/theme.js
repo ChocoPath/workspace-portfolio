@@ -3,7 +3,7 @@ export const themes = {
   night: {
     wall: '#1e1b2e', floor: '#141220', rug: '#231f35', sky: '#0b1026', orb: '#f3eed8', frame: '#2c2842',
     desk: '#7a5238', deskFront: '#5a3b28', chair: '#2b2640', chairInner: '#342e4d',
-    hills: '#151a36', starOpacity: 0.9,
+    hills: '#151a36',
     text: '#f4efe6', muted: '#bdb6cc', line: '#3a3452', panel: '#231f36',
     accent: '#ffb86b', onAccent: '#1e1b2e',
     wallpaperA: '#2b3a7a', wallpaperB: '#8a4f9a',
@@ -13,7 +13,7 @@ export const themes = {
   day: {
     wall: '#efe4d6', floor: '#d6c3ab', rug: '#c9b293', sky: '#9fd0f2', orb: '#ffe27a', frame: '#fbf7f1',
     desk: '#b07a52', deskFront: '#8f5f3e', chair: '#5a4f6b', chairInner: '#6a5e7d',
-    hills: '#7fb27a', starOpacity: 0,
+    hills: '#7fb27a',
     text: '#2a2233', muted: '#5a5064', line: '#d8cbb9', panel: '#fffaf3',
     accent: '#b8501f', onAccent: '#ffffff',
     wallpaperA: '#8fbaf5', wallpaperB: '#f2b8d4',
@@ -51,6 +51,13 @@ export const props = {
   star: '#ffffff',
   ink: '#9aa3b5',
   phoneText: '#dfe6ff',
+  keycap: '#f7f8fa',
+  keyboardBase: '#c9ccd3',
+  mouse: '#f4f5f7',
+  mouseSeam: '#c3c7cf',
+  mousePad: '#3a3550',
+  moonCrater: '#d9d2b8',
+  cloud: '#ffffff',
 };
 
 // Mac desktop UI (menu bar, icons, dock). Same in both themes; window colours are in themes.

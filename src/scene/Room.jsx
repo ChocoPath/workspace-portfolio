@@ -9,6 +9,8 @@ import { RoundedBox } from '@react-three/drei';
 import { props, themes } from '../theme.js';
 import { skills, sideProjects } from '../data/sections.js';
 import { useThemeColor, useThemeMix, useThemeNumber } from './themeFade.jsx';
+import Sky from './Sky.jsx';
+import { Keyboard, Mouse } from './Peripherals.jsx';
 
 // The Mac's display area, shared with MacScreen.jsx so the desktop UI lines up with the glass.
 export const SCREEN = { position: [0, 3.01, -1.825], width: 3.4, height: 1.31 };
@@ -211,13 +213,9 @@ function Corkboard({ item, reduced, onOpen }) {
   );
 }
 
-function Window({ onToggle }) {
+function Window({ onToggle, reduced }) {
   const sky = useThemeColor('sky');
-  const orb = useThemeColor('orb');
   const hillsMat = useThemeColor('hills');
-  const starMat = useMemo(() => new THREE.MeshBasicMaterial({ color: props.star, transparent: true }), []);
-  useEffect(() => () => starMat.dispose(), [starMat]);
-  useThemeNumber('starOpacity', (v) => (starMat.opacity = v));
 
   const hills = useMemo(() => {
     const s = new THREE.Shape();
@@ -236,12 +234,6 @@ function Window({ onToggle }) {
   }, []);
   useEffect(() => () => hills.dispose(), [hills]);
 
-  const stars = [
-    [-0.88, 0.78, 0.02],
-    [-0.39, 0.29, 0.015],
-    [0.1, 0.88, 0.015],
-    [0.98, -0.2, 0.02],
-  ];
   return (
     // Clicking the window toggles day and night (same as its hotspot).
     <group name="lighting" position={[4.24, 4.6, -2.45]} {...clickable(onToggle)}>
@@ -250,16 +242,8 @@ function Window({ onToggle }) {
         <planeGeometry args={[2.66, 2.29]} />
         <meshBasicMaterial ref={sky} />
       </mesh>
-      {stars.map(([sx, sy, r], i) => (
-        <mesh key={i} position={[sx, sy, 0.045]} material={starMat}>
-          <circleGeometry args={[r, 8]} />
-        </mesh>
-      ))}
-      <mesh position={[0.69, 0.59, 0.05]}>
-        <circleGeometry args={[0.26, 32]} />
-        <meshBasicMaterial ref={orb} />
-      </mesh>
-      <mesh geometry={hills} position={[0, 0, 0.05]}>
+      <Sky reduced={reduced} />
+      <mesh geometry={hills} position={[0, 0, 0.056]}>
         <meshBasicMaterial ref={hillsMat} />
       </mesh>
       <Box args={[0.08, 2.29, 0.08]} position={[0, 0, 0.06]} token="frame" />
@@ -301,7 +285,7 @@ function useGradient(from, to) {
   return tex;
 }
 
-function Mac() {
+function Mac({ reduced }) {
   // Night and day wallpapers, crossfaded (mostly hidden behind the HTML desktop in MacScreen.jsx).
   const nightWall = useGradient(themes.night.wallpaperA, themes.night.wallpaperB);
   const dayWall = useGradient(themes.day.wallpaperA, themes.day.wallpaperB);
@@ -327,8 +311,8 @@ function Mac() {
         <meshBasicMaterial ref={dayMat} map={dayWall} toneMapped={false} transparent />
       </mesh>
       <pointLight ref={glow} position={[0, 3.0, -0.9]} color={props.screenGlow} distance={7} />
-      <Box args={[2.16, 0.04, 0.55]} position={[0, 1.58, -0.85]} color={props.macBody} />
-      <Box args={[0.4, 0.03, 0.45]} position={[1.44, 1.57, -0.85]} color={props.macBody} />
+      <Keyboard position={[0, 1.5775, -0.85]} reduced={reduced} />
+      <Mouse position={[1.5, 1.56, -0.85]} reduced={reduced} />
     </group>
   );
 }
@@ -516,9 +500,9 @@ export default function Room({ activeId, item, reducedMotion, onOpen, onToggleNi
 
       <Bookshelf item={about} reduced={reducedMotion} onOpen={onOpen} />
       <Corkboard item={wall} reduced={reducedMotion} onOpen={onOpen} />
-      <Window onToggle={onToggleNight} />
+      <Window onToggle={onToggleNight} reduced={reducedMotion} />
       <Desk />
-      <Mac />
+      <Mac reduced={reducedMotion} />
       <Lamp />
       <DeskItems activeId={activeId} reduced={reducedMotion} onOpen={onOpen} />
       <Chair />
