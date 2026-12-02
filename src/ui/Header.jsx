@@ -1,9 +1,13 @@
+import { owner } from '../data/sections.js';
+
 export default function Header({ soundOn, onToggleSound, onSkip }) {
   return (
     <header className="header">
       <div className="brand">
-        <span className="brand-name">[YOUR NAME]</span>
-        <span className="brand-role">[Your role] · [City]</span>
+        <span className="brand-name">{owner.name}</span>
+        <span className="brand-role">
+          {owner.role} · {owner.location}
+        </span>
       </div>
       <nav aria-label="Main" className="header-actions">
         <button

@@ -87,6 +87,10 @@ body {
 .content-items > li + li { padding-top: 14px; border-top: 1px solid var(--line); }
 .content-link { color: var(--accent); font-weight: 600; font-size: 14px; }
 .content-hint { margin: 0; font-size: 13px; color: var(--muted); }
+.content-intro { margin-bottom: 12px; }
+.content-intro h3 { margin-top: 12px; }
+.content-points { margin: 4px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.content-points li { margin-bottom: 4px; }
 .content-socials { margin: 8px 0 12px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .content-socials p { margin: 0; }
 
@@ -176,7 +180,11 @@ body {
   position: absolute; left: 90px; right: 90px; margin: 0; text-align: center;
   font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.mac-win-body { padding: 22px 27px 24px; font-size: 15px; }
+.mac-win { display: flex; flex-direction: column; max-height: 290px; }
+.mac-win-bar { flex: none; }
+.mac-win-body { padding: 22px 27px 24px; font-size: 15px; overflow-y: auto; min-height: 0; }
+.mac-points { margin: 4px 0 0; padding-left: 20px; font-size: 14px; }
+.mac-points li { margin-bottom: 3px; }
 .mac-win-body p { margin: 0 0 8px; }
 .mac-muted { color: color-mix(in srgb, var(--win-text) 60%, transparent); }
 .mac-link { color: inherit; font-weight: 600; }
@@ -189,11 +197,14 @@ body {
 .mac-thumb-img { width: 167px; height: 119px; border-radius: 11px; }
 .mac-thumb:hover .mac-thumb-img { box-shadow: 0 0 0 3px var(--win-line); }
 .mac-thumb-title { font-size: 14px; font-weight: 600; }
-.mac-thumb-meta { font-size: 13px; color: color-mix(in srgb, var(--win-text) 60%, transparent); }
+.mac-thumb-meta {
+  max-width: 167px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-size: 13px; color: color-mix(in srgb, var(--win-text) 60%, transparent);
+}
 
 .mac-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
-.mac-list li { padding-bottom: 12px; border-bottom: 1px solid var(--win-line); }
-.mac-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.mac-list > li { padding-bottom: 12px; border-bottom: 1px solid var(--win-line); }
+.mac-list > li:last-child { border-bottom: none; padding-bottom: 0; }
 .mac-list strong { display: block; margin-bottom: 4px; }
 
 .mac-project { display: flex; gap: 22px; align-items: flex-start; }

@@ -1,4 +1,4 @@
-import { sections } from '../data/sections.js';
+import { owner, sections } from '../data/sections.js';
 import SectionContent from './SectionContent.jsx';
 
 // The accessible 2D version of the portfolio. Keep in sync with the 3D sections.
@@ -7,8 +7,10 @@ export default function FallbackList({ onBack, canGoBack }) {
   return (
     <main className="fallback" id="list">
       <div className="fallback-inner">
-        <h1 className="fallback-title">[YOUR NAME]</h1>
-        <p className="fallback-sub">[Your role] · [City]</p>
+        <h1 className="fallback-title">{owner.name}</h1>
+        <p className="fallback-sub">
+          {owner.role} · {owner.location}
+        </p>
         {canGoBack && (
           <button type="button" className="skip-btn" onClick={onBack}>
             Back to the 3D desk

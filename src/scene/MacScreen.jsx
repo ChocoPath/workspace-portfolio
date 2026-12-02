@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Html } from '@react-three/drei';
 import { SCREEN } from './Room.jsx';
-import { projects, caseStudies, playground, resume, desktopIcons } from '../data/sections.js';
+import { projects, experience, playground, resume, desktopIcons } from '../data/sections.js';
 import { props, desktop, themes } from '../theme.js';
 
 // Desktop size in CSS px. drei's <Html transform> draws 40 CSS px per world unit,
@@ -15,7 +15,7 @@ const SCALE = SCREEN.width / (W / 40);
 // Where each window opens, in desktop px.
 const WINDOW_POS = {
   projects: { left: 40, top: 51, width: 594 },
-  'case-studies': { left: 110, top: 64, width: 540 },
+  experience: { left: 110, top: 44, width: 600 },
   playground: { left: 170, top: 84, width: 480 },
   resume: { left: 210, top: 60, width: 480 },
 };
@@ -147,17 +147,21 @@ function Desktop({ theme, night, active, onActivate }) {
         </Win>
       );
     }
-    if (id === 'case-studies') {
+    if (id === 'experience') {
       return (
-        <Win {...common} title="Case studies" pos={WINDOW_POS['case-studies']}>
+        <Win {...common} title="Experience" pos={WINDOW_POS.experience}>
           <ul className="mac-list">
-            {caseStudies.map((c) => (
-              <li key={c.id}>
-                <strong>{c.title}</strong>
-                <p>{c.summary}</p>
-                <Placeholder link={c.link} label="Read case study">
-                  [Link to the case study]
-                </Placeholder>
+            {experience.map((job) => (
+              <li key={job.id}>
+                <strong>{job.role}</strong>
+                <p className="mac-muted">
+                  {job.company} · {job.dates}
+                </p>
+                <ul className="mac-points">
+                  {job.points.map((point, i) => (
+                    <li key={i}>{point}</li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
@@ -167,7 +171,17 @@ function Desktop({ theme, night, active, onActivate }) {
     if (id === 'playground') {
       return (
         <Win {...common} title="Playground" pos={WINDOW_POS.playground}>
-          <p>{playground.summary}</p>
+          <ul className="mac-list">
+            {playground.map((item) => (
+              <li key={item.id}>
+                <strong>{item.title}</strong>
+                <p>{item.summary}</p>
+                <Placeholder link={item.link} label="View project">
+                  [Link]
+                </Placeholder>
+              </li>
+            ))}
+          </ul>
         </Win>
       );
     }
@@ -190,7 +204,7 @@ function Desktop({ theme, night, active, onActivate }) {
           <div>
             <p className="mac-muted">{p.meta}</p>
             <p>{p.summary}</p>
-            <Placeholder link={p.link} label="Visit project">
+            <Placeholder link={p.link} label="View project">
               [Link to the live project]
             </Placeholder>
           </div>

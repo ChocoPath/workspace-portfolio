@@ -1,7 +1,7 @@
 // Section content shared by the preview panel (mode "panel") and the 2D fallback (mode "list"),
 // so both always show the same content in the same order.
 import { useId, useState } from 'react';
-import { projects, caseStudies, playground, resume, skills, sideProjects, posts, contact } from '../data/sections.js';
+import { about, projects, experience, playground, resume, skills, sideProjects, posts, contact } from '../data/sections.js';
 
 function LinkOr({ href, label, children }) {
   return href ? (
@@ -55,9 +55,11 @@ function SideProject({ p }) {
       <h3>{p.title}</h3>
       <p>{p.kind}</p>
       <p>{p.details}</p>
-      <LinkOr href={p.link} label="Visit">
-        [Link]
-      </LinkOr>
+      {p.link && (
+        <a className="content-link" href={p.link} target="_blank" rel="noreferrer">
+          Learn more
+        </a>
+      )}
     </>
   );
 }
@@ -126,6 +128,20 @@ function Contact() {
   );
 }
 
+function AboutIntro() {
+  const { school, degree, dates } = about.education;
+  return (
+    <div className="content-intro">
+      <p>{about.summary}</p>
+      <h3>Education</h3>
+      <p>
+        {degree}, {school} · {dates}
+      </p>
+      <h3>Skills</h3>
+    </div>
+  );
+}
+
 function ProjectsList() {
   return (
     <>
@@ -135,26 +151,40 @@ function ProjectsList() {
             <h3>{p.title}</h3>
             <p>{p.meta}</p>
             <p>{p.summary}</p>
-            <LinkOr href={p.link} label="Visit project">
-              [Link to the live project]
+            <LinkOr href={p.link} label="View project">
+              [Link to the project]
             </LinkOr>
           </li>
         ))}
       </ul>
-      <h3>Case studies</h3>
+      <h3>Experience</h3>
       <ul className="content-items">
-        {caseStudies.map((c) => (
-          <li key={c.id}>
-            <h4>{c.title}</h4>
-            <p>{c.summary}</p>
-            <LinkOr href={c.link} label="Read case study">
-              [Link to the case study]
-            </LinkOr>
+        {experience.map((job) => (
+          <li key={job.id}>
+            <h4>{job.role}</h4>
+            <p>
+              {job.company} · {job.dates}
+            </p>
+            <ul className="content-points">
+              {job.points.map((point, i) => (
+                <li key={i}>{point}</li>
+              ))}
+            </ul>
           </li>
         ))}
       </ul>
       <h3>Playground</h3>
-      <p>{playground.summary}</p>
+      <ul className="content-items">
+        {playground.map((item) => (
+          <li key={item.id}>
+            <h4>{item.title}</h4>
+            <p>{item.summary}</p>
+            <LinkOr href={item.link} label="View project">
+              [Link]
+            </LinkOr>
+          </li>
+        ))}
+      </ul>
       <h3>Resume</h3>
       <LinkOr href={resume.url} label="Open Resume.pdf">
         {resume.summary}
@@ -167,16 +197,21 @@ export default function SectionContent({ id, mode, item, onItem }) {
   const panel = mode === 'panel';
   switch (id) {
     case 'about':
-      return panel ? (
-        <Picker items={skills} label="Skills" item={item} onItem={onItem} hint="Pick a book to pull it off the shelf." renderDetail={(s) => <Skill s={s} />} />
-      ) : (
-        <ul className="content-items">
-          {skills.map((s) => (
-            <li key={s.id}>
-              <Skill s={s} />
-            </li>
-          ))}
-        </ul>
+      return (
+        <>
+          <AboutIntro />
+          {panel ? (
+            <Picker items={skills} label="Skills" item={item} onItem={onItem} hint="Pick a book to pull it off the shelf." renderDetail={(s) => <Skill s={s} />} />
+          ) : (
+            <ul className="content-items">
+              {skills.map((s) => (
+                <li key={s.id}>
+                  <Skill s={s} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
       );
     case 'wall':
       return panel ? (
