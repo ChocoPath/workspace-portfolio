@@ -19,12 +19,13 @@ before changing the scene or the UI.**
 - `npm install`
 - `npm run dev`: local dev server
 - `npm run build`: production build (must pass before a task is done)
+- `npm run share-assets`: regenerate the PNG icons and link-preview image in `public/` (needs `npm run dev` running and Chrome)
 
 ## Project layout
 ```
 src/
   App.jsx               state: active section, night/day, skip-3D
-  data/sections.js      single source of truth: sections, hotspot positions, camera presets
+  data/sections.js      single source of truth: sections, hotspot positions, camera presets, site/SEO info
   theme.js              day/night colour tokens (match the mockup)
   scene/Room.jsx        the room, greyboxed with primitives for now
   scene/CameraRig.jsx   eases camera to presets + subtle mouse parallax

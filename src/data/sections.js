@@ -70,6 +70,17 @@ export const owner = {
   location: 'Accra, Ghana · Open to remote',
 };
 
+// Search and link previews (vite.config.js builds the <head> tags from this, owner and contact).
+// url: where the site is deployed, with a trailing slash. Link previews need it to be exact.
+export const site = {
+  url: 'https://quayeworsley.vercel.app/',
+  description:
+    'DevOps engineer in Accra, Ghana, open to remote work. Kubernetes, Terraform, CI/CD, cloud and observability. Explore the portfolio as an interactive 3D desk.',
+  image: 'og-image.png', // 1200 x 630, in public/ (regenerate with npm run share-assets)
+  imageAlt: "Quaye Worsley's portfolio: an illustrated desk with a Mac, bookshelf and corkboard",
+  locale: 'en_GB',
+};
+
 // Content for the Mac desktop (projects section). Shown on the 3D screen and in the 2D fallback.
 // thumb: index into props.cards in theme.js, matching the mockup's thumbnail colours.
 export const projects = [
