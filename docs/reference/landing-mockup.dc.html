@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3D workspace portfolio — landing view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:inherit}a:hover{opacity:.8}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; position: relative; overflow: hidden; background: {{wall}}; color: {{text}}; font-family: Inter, system-ui, sans-serif">
+
+  <svg width="1440" height="900" viewBox="0 0 1440 900" style="position: absolute; inset: 0" aria-hidden="true">
+    <defs>
+      <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#ffcf8a" stop-opacity="0.55"></stop>
+        <stop offset="1" stop-color="#ffcf8a" stop-opacity="0"></stop>
+      </radialGradient>
+      <radialGradient id="screenGlow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#6b8cff" stop-opacity="0.45"></stop>
+        <stop offset="1" stop-color="#6b8cff" stop-opacity="0"></stop>
+      </radialGradient>
+      <linearGradient id="wallpaper" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="{{wallA}}"></stop>
+        <stop offset="1" stop-color="{{wallB}}"></stop>
+      </linearGradient>
+    </defs>
+
+    <rect x="0" y="0" width="1440" height="640" fill="{{wall}}"></rect>
+    <rect x="0" y="640" width="1440" height="260" fill="{{floor}}"></rect>
+    <ellipse cx="720" cy="800" rx="520" ry="70" fill="{{rug}}"></ellipse>
+
+    <ellipse cx="370" cy="470" rx="300" ry="220" fill="url(#lampGlow)" opacity="{{lampOpacity}}"></ellipse>
+    <ellipse cx="720" cy="420" rx="330" ry="200" fill="url(#screenGlow)" opacity="{{screenOpacity}}"></ellipse>
+
+    <rect x="1000" y="110" width="300" height="260" rx="8" fill="{{frame}}"></rect>
+    <rect x="1014" y="124" width="272" height="232" rx="4" fill="{{sky}}"></rect>
+    <circle cx="1220" cy="180" r="26" fill="{{orb}}"></circle>
+    <circle cx="1060" cy="160" r="2" fill="#ffffff" opacity="{{starOpacity}}"></circle>
+    <circle cx="1110" cy="210" r="1.5" fill="#ffffff" opacity="{{starOpacity}}"></circle>
+    <circle cx="1160" cy="150" r="1.5" fill="#ffffff" opacity="{{starOpacity}}"></circle>
+    <circle cx="1250" cy="260" r="2" fill="#ffffff" opacity="{{starOpacity}}"></circle>
+    <path d="M1014 330 L1080 290 L1130 316 L1200 270 L1286 320 L1286 356 L1014 356 Z" fill="{{hills}}"></path>
+    <rect x="1146" y="124" width="8" height="232" fill="{{frame}}"></rect>
+    <rect x="1014" y="236" width="272" height="8" fill="{{frame}}"></rect>
+
+    <rect x="560" y="110" width="300" height="160" rx="6" fill="#a97b4f"></rect>
+    <rect x="570" y="120" width="280" height="140" rx="3" fill="#c49a6c"></rect>
+    <rect x="590" y="135" width="80" height="60" fill="#f6f1e7" transform="rotate(-4 630 165)"></rect>
+    <rect x="690" y="140" width="70" height="90" fill="#ffe08a" transform="rotate(3 725 185)"></rect>
+    <rect x="775" y="132" width="60" height="60" fill="#9ed2c6" transform="rotate(-2 805 162)"></rect>
+    <rect x="600" y="205" width="70" height="44" fill="#f2b5a7" transform="rotate(2 635 227)"></rect>
+    <circle cx="630" cy="139" r="4" fill="#d9483b"></circle>
+    <circle cx="725" cy="144" r="4" fill="#3b6fd9"></circle>
+    <circle cx="805" cy="136" r="4" fill="#d9483b"></circle>
+
+    <rect x="120" y="300" width="360" height="14" rx="2" fill="{{deskFront}}"></rect>
+    <rect x="140" y="222" width="26" height="78" fill="#d9622b"></rect>
+    <rect x="168" y="232" width="22" height="68" fill="#3f6f8f"></rect>
+    <rect x="192" y="214" width="30" height="86" fill="#e8c35a"></rect>
+    <rect x="224" y="236" width="20" height="64" fill="#7a9c6b"></rect>
+    <rect x="246" y="226" width="28" height="74" fill="#8a5fa8"></rect>
+    <rect x="276" y="244" width="22" height="56" fill="#c94f6d" transform="rotate(14 287 300)"></rect>
+    <rect x="360" y="262" width="60" height="38" rx="4" fill="#cfc4b4"></rect>
+    <rect x="120" y="450" width="360" height="14" rx="2" fill="{{deskFront}}"></rect>
+    <rect x="150" y="380" width="70" height="16" fill="#3f6f8f"></rect>
+    <rect x="156" y="396" width="64" height="16" fill="#e8c35a"></rect>
+    <rect x="146" y="412" width="76" height="16" fill="#d9622b"></rect>
+    <rect x="152" y="428" width="68" height="22" fill="#7a9c6b"></rect>
+    <rect x="390" y="410" width="44" height="40" rx="6" fill="#b85c3c"></rect>
+    <ellipse cx="400" cy="398" rx="16" ry="26" fill="#4f8a5b" transform="rotate(-25 400 398)"></ellipse>
+    <ellipse cx="425" cy="394" rx="14" ry="28" fill="#5fa36b" transform="rotate(20 425 394)"></ellipse>
+
+    <rect x="180" y="560" width="1080" height="26" rx="4" fill="{{desk}}"></rect>
+    <rect x="200" y="586" width="1040" height="40" fill="{{deskFront}}"></rect>
+    <rect x="230" y="626" width="28" height="230" fill="{{deskFront}}"></rect>
+    <rect x="1182" y="626" width="28" height="230" fill="{{deskFront}}"></rect>
+
+    <ellipse cx="300" cy="558" rx="44" ry="7" fill="#2a2633"></ellipse>
+    <path d="M300 556 L336 440 L400 408" stroke="#2a2633" stroke-width="8" fill="none" stroke-linecap="round"></path>
+    <path d="M376 392 L440 380 L456 430 L392 440 Z" fill="#2f2a3d"></path>
+    <ellipse cx="424" cy="436" rx="30" ry="6" fill="#ffd79a" opacity="{{bulbOpacity}}"></ellipse>
+
+    <rect x="400" y="536" width="120" height="12" rx="2" fill="#3f6f8f"></rect>
+    <rect x="408" y="548" width="112" height="12" rx="2" fill="#f2ead9"></rect>
+
+    <path d="M700 500 L740 500 L754 556 L686 556 Z" fill="#c9ccd3"></path>
+    <ellipse cx="720" cy="557" rx="62" ry="5" fill="#b3b7c0"></ellipse>
+    <rect x="520" y="322" width="400" height="196" rx="10" fill="#e4e6ea"></rect>
+    <rect x="520" y="482" width="400" height="36" rx="10" fill="#a9c6e8"></rect>
+    <rect x="520" y="482" width="400" height="12" fill="#a9c6e8"></rect>
+    <rect x="527" y="329" width="386" height="153" rx="3" fill="#111114"></rect>
+    <rect x="531" y="333" width="378" height="145" fill="url(#wallpaper)"></rect>
+
+    <rect x="531" y="333" width="378" height="10" fill="#ffffff" opacity="0.22"></rect>
+    <circle cx="539" cy="338" r="2.5" fill="#ffffff" opacity="0.9"></circle>
+    <text x="548" y="340.5" font-size="6" font-weight="600" fill="#ffffff" font-family="Inter, sans-serif">Finder   File   Edit   View</text>
+    <text x="902" y="340.5" font-size="6" fill="#ffffff" text-anchor="end" font-family="Inter, sans-serif">9:41</text>
+
+    <rect x="546" y="352" width="220" height="98" rx="5" fill="{{winBg}}"></rect>
+    <rect x="546" y="352" width="220" height="14" rx="5" fill="{{winBar}}"></rect>
+    <rect x="546" y="360" width="220" height="6" fill="{{winBar}}"></rect>
+    <circle cx="555" cy="359" r="2.6" fill="#ff6b5b"></circle>
+    <circle cx="564" cy="359" r="2.6" fill="#ffc94a"></circle>
+    <circle cx="573" cy="359" r="2.6" fill="#4ad07a"></circle>
+    <text x="656" y="361.5" font-size="6" font-weight="600" fill="{{winText}}" text-anchor="middle" font-family="Inter, sans-serif">Projects</text>
+    <rect x="556" y="374" width="62" height="44" rx="4" fill="#f2b5a7"></rect>
+    <rect x="625" y="374" width="62" height="44" rx="4" fill="#9ed2c6"></rect>
+    <rect x="694" y="374" width="62" height="44" rx="4" fill="#ffe08a"></rect>
+    <rect x="556" y="424" width="44" height="5" rx="2.5" fill="{{winLine}}"></rect>
+    <rect x="625" y="424" width="36" height="5" rx="2.5" fill="{{winLine}}"></rect>
+    <rect x="694" y="424" width="48" height="5" rx="2.5" fill="{{winLine}}"></rect>
+    <rect x="556" y="433" width="30" height="5" rx="2.5" fill="{{winLine}}" opacity="0.6"></rect>
+    <rect x="625" y="433" width="40" height="5" rx="2.5" fill="{{winLine}}" opacity="0.6"></rect>
+    <rect x="694" y="433" width="26" height="5" rx="2.5" fill="{{winLine}}" opacity="0.6"></rect>
+
+    <path d="M820 356 h9 l3 3 h14 a2 2 0 0 1 2 2 v15 a2 2 0 0 1 -2 2 h-26 a2 2 0 0 1 -2 -2 v-18 a2 2 0 0 1 2 -2 z" fill="#6fb3f2"></path>
+    <text x="834" y="388" font-size="6" fill="#ffffff" text-anchor="middle" font-family="Inter, sans-serif">Projects</text>
+    <path d="M866 356 h9 l3 3 h14 a2 2 0 0 1 2 2 v15 a2 2 0 0 1 -2 2 h-26 a2 2 0 0 1 -2 -2 v-18 a2 2 0 0 1 2 -2 z" fill="#6fb3f2"></path>
+    <text x="880" y="388" font-size="6" fill="#ffffff" text-anchor="middle" font-family="Inter, sans-serif">Case studies</text>
+    <path d="M824 400 h14 l6 6 v20 h-20 z" fill="#ffffff"></path>
+    <path d="M838 400 v6 h6" fill="#d9dde6"></path>
+    <rect x="827" y="412" width="12" height="2" fill="#d9622b"></rect>
+    <rect x="827" y="417" width="10" height="2" fill="#b3b7c0"></rect>
+    <text x="834" y="436" font-size="6" fill="#ffffff" text-anchor="middle" font-family="Inter, sans-serif">Resume.pdf</text>
+    <path d="M866 404 h9 l3 3 h14 a2 2 0 0 1 2 2 v15 a2 2 0 0 1 -2 2 h-26 a2 2 0 0 1 -2 -2 v-18 a2 2 0 0 1 2 -2 z" fill="#6fb3f2"></path>
+    <text x="880" y="436" font-size="6" fill="#ffffff" text-anchor="middle" font-family="Inter, sans-serif">Playground</text>
+
+    <rect x="636" y="458" width="168" height="16" rx="5" fill="#ffffff" opacity="0.3"></rect>
+    <rect x="644" y="461" width="10" height="10" rx="3" fill="#4a90e2"></rect>
+    <rect x="660" y="461" width="10" height="10" rx="3" fill="#f2f2f2"></rect>
+    <rect x="676" y="461" width="10" height="10" rx="3" fill="#ff8a5b"></rect>
+    <rect x="692" y="461" width="10" height="10" rx="3" fill="#4ad07a"></rect>
+    <rect x="708" y="461" width="10" height="10" rx="3" fill="#ffc94a"></rect>
+    <rect x="724" y="461" width="10" height="10" rx="3" fill="#8a5fa8"></rect>
+    <rect x="740" y="461" width="10" height="10" rx="3" fill="#2a2a33"></rect>
+    <rect x="756" y="461" width="10" height="10" rx="3" fill="#ff5b7a"></rect>
+    <rect x="775" y="461" width="1" height="10" fill="#ffffff" opacity="0.5"></rect>
+    <rect x="782" y="461" width="10" height="10" rx="3" fill="#c9ccd3"></rect>
+
+    <rect x="600" y="547" width="240" height="13" rx="4" fill="#e4e6ea"></rect>
+    <rect x="606" y="550" width="228" height="6" rx="2" fill="#cfd2d8"></rect>
+    <rect x="858" y="546" width="44" height="14" rx="4" fill="#e4e6ea"></rect>
+
+    <path d="M968 506 q-8 -14 0 -26 q8 -12 0 -26" stroke="{{muted}}" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.6"></path>
+    <path d="M986 506 q-8 -14 0 -26 q8 -12 0 -26" stroke="{{muted}}" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.4"></path>
+    <rect x="952" y="512" width="50" height="48" rx="6" fill="#f2ead9"></rect>
+    <path d="M1002 522 q20 0 20 14 q0 14 -20 14" stroke="#f2ead9" stroke-width="7" fill="none"></path>
+
+    <path d="M1066 560 L1080 548 L1110 548 L1124 560 Z" fill="#2a2a33"></path>
+    <rect x="1074" y="474" width="44" height="80" rx="7" fill="#1c1c24" transform="rotate(-8 1096 514)"></rect>
+    <rect x="1079" y="481" width="34" height="64" rx="3" fill="{{screenCard}}" transform="rotate(-8 1096 514)"></rect>
+
+    <rect x="1168" y="514" width="52" height="46" rx="6" fill="#b85c3c"></rect>
+    <ellipse cx="1180" cy="494" rx="14" ry="30" fill="#4f8a5b" transform="rotate(-30 1180 494)"></ellipse>
+    <ellipse cx="1206" cy="488" rx="14" ry="32" fill="#5fa36b" transform="rotate(25 1206 488)"></ellipse>
+    <ellipse cx="1194" cy="478" rx="10" ry="30" fill="#6fb57b"></ellipse>
+
+    <rect x="610" y="690" width="220" height="240" rx="40" fill="{{chair}}"></rect>
+    <rect x="636" y="712" width="168" height="200" rx="28" fill="{{chairInner}}"></rect>
+  </svg>
+
+  <header style="position: absolute; top: 0; left: 0; right: 0; height: 72px; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em">[YOUR NAME]</span>
+      <span style="font-size: 13px; color: {{muted}}">[Your role] · [City]</span>
+    </div>
+    <nav aria-label="Main" style="display: flex; align-items: center; gap: 12px">
+      <button type="button" aria-label="Toggle sound" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid {{line}}; background: transparent; color: {{text}}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg>
+      </button>
+      <a href="#list" style="height: 44px; padding: 0 18px; border-radius: 22px; background: {{accent}}; color: {{onAccent}}; font-weight: 600; font-size: 14px; display: flex; align-items: center; text-decoration: none">Skip 3D — view projects</a>
+    </nav>
+  </header>
+
+  <sc-for list="{{spots}}" as="spot" hint-placeholder-count="6">
+    <button type="button" onClick="{{spot.pick}}" style="position: absolute; left: {{spot.x}}px; top: {{spot.y}}px; height: 36px; padding: 0 14px 0 10px; border-radius: 18px; border: 1.5px solid {{spot.border}}; background: {{spot.bg}}; color: {{spot.fg}}; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.18)">
+      <span style="width: 10px; height: 10px; border-radius: 5px; background: {{spot.dot}}; box-shadow: 0 0 0 4px {{spot.ring}}"></span>
+      {{spot.label}}
+    </button>
+  </sc-for>
+
+  <sc-if value="{{hasActive}}" hint-placeholder-val="{{ true }}">
+    <aside aria-label="Section preview" style="position: absolute; left: 40px; bottom: 96px; width: 380px; padding: 24px; border-radius: 16px; background: {{panel}}; border: 1px solid {{line}}; box-shadow: 0 20px 50px rgba(0,0,0,0.25); box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">{{activeObj}}</span>
+        <button type="button" aria-label="Close preview" onClick="{{close}}" style="width: 44px; height: 44px; margin: -12px -12px -12px 0; border: none; background: transparent; color: {{muted}}; cursor: pointer; display: flex; align-items: center; justify-content: center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.01em">{{activeLabel}}</h2>
+      <p style="margin: 0; font-size: 14px; line-height: 1.55; color: {{muted}}">{{activeDesc}}</p>
+    </aside>
+  </sc-if>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 28px; display: flex; justify-content: center">
+    <span style="font-size: 13px; color: {{muted}}; padding: 8px 16px; border-radius: 16px; background: {{panel}}; border: 1px solid {{line}}">Click a glowing object to explore · Move your mouse to look around</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"night":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { active: 'projects', night: null };
+  }
+  renderVals() {
+    const night = this.state.night ?? (this.props.night ?? true);
+    const t = night ? {
+      wall: '#1e1b2e', floor: '#141220', rug: '#231f35', sky: '#0b1026', orb: '#f3eed8', hills: '#151a36', frame: '#2c2842',
+      desk: '#7a5238', deskFront: '#5a3b28', screen: '#0e1630', screenBar: '#18234a', screenCard: '#2a3d74',
+      chair: '#2b2640', chairInner: '#342e4d', text: '#f4efe6', muted: '#bdb6cc', line: '#3a3452', panel: '#231f36',
+      accent: '#ffb86b', onAccent: '#1e1b2e', lampOpacity: 1, screenOpacity: 1, starOpacity: 0.9, bulbOpacity: 1,
+      wallA: '#2b3a7a', wallB: '#8a4f9a', winBg: '#1f2233', winBar: '#2a2e44', winText: '#e8e6f0', winLine: '#4a4f6a'
+    } : {
+      wall: '#efe4d6', floor: '#d6c3ab', rug: '#c9b293', sky: '#9fd0f2', orb: '#ffe27a', hills: '#7fb27a', frame: '#fbf7f1',
+      desk: '#b07a52', deskFront: '#8f5f3e', screen: '#eef3ff', screenBar: '#d7e0f7', screenCard: '#c3d2f6',
+      chair: '#5a4f6b', chairInner: '#6a5e7d', text: '#2a2233', muted: '#5a5064', line: '#d8cbb9', panel: '#fffaf3',
+      accent: '#b8501f', onAccent: '#ffffff', lampOpacity: 0.2, screenOpacity: 0.15, starOpacity: 0, bulbOpacity: 0.3,
+      wallA: '#8fbaf5', wallB: '#f2b8d4', winBg: '#ffffff', winBar: '#eceef3', winText: '#2a2233', winLine: '#d3d7e0'
+    };
+    const sections = [
+      { id: 'about', x: 186, y: 172, label: 'About & skills', obj: 'Bookshelf', desc: 'Each book spine is a skill or tool. Clicking one pulls it off the shelf and opens experience, tools and links.' },
+      { id: 'wall', x: 596, y: 84, label: 'Side projects', obj: 'Corkboard', desc: 'Pinned cards for experiments, awards and kind words from clients. Each card flips over for details.' },
+      { id: 'projects', x: 662, y: 280, label: 'Projects', obj: 'Mac', desc: 'The camera glides into the Mac screen, which becomes a working desktop. Double-click a folder to open a project like an app window, or open Resume.pdf.' },
+      { id: 'writing', x: 392, y: 494, label: 'Writing', obj: 'Sketchbook', desc: 'The sketchbook flips open to process notes, case-study write-ups or blog posts.' },
+      { id: 'lighting', x: 1086, y: 384, label: 'Day / night', obj: 'Window', desc: 'Switches the room between daylight and a warm, lamp-lit night. Try it: this preview changes too.' },
+      { id: 'contact', x: 1040, y: 430, label: 'Contact', obj: 'Phone', desc: 'The phone lifts and turns toward you, showing your email, socials and a short message form.' }
+    ];
+    const active = sections.find((s) => s.id === this.state.active);
+    const spots = sections.map((s) => {
+      const on = s.id === this.state.active;
+      return {
+        ...s,
+        bg: on ? t.accent : t.panel,
+        fg: on ? t.onAccent : t.text,
+        border: t.accent,
+        dot: on ? t.onAccent : t.accent,
+        ring: on ? 'rgba(255,255,255,0.25)' : (night ? 'rgba(255,184,107,0.25)' : 'rgba(184,80,31,0.2)'),
+        pick: () => s.id === 'lighting'
+          ? this.setState({ active: 'lighting', night: !night })
+          : this.setState({ active: s.id })
+      };
+    });
+    return {
+      ...t,
+      spots,
+      hasActive: !!active,
+      activeLabel: active ? active.label : '',
+      activeObj: active ? active.obj : '',
+      activeDesc: active ? active.desc : '',
+      close: () => this.setState({ active: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

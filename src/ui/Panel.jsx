@@ -1,0 +1,17 @@
+export default function Panel({ section, onClose }) {
+  if (!section) return null;
+  return (
+    <aside className="panel" aria-label={`${section.label} preview`} aria-live="polite">
+      <div className="panel-top">
+        <span className="panel-eyebrow">{section.object}</span>
+        <button type="button" className="panel-close" aria-label="Close preview" onClick={onClose}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <h2 className="panel-title">{section.label}</h2>
+      <p className="panel-desc">{section.description}</p>
+    </aside>
+  );
+}

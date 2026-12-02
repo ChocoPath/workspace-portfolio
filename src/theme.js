@@ -1,0 +1,50 @@
+// Colour tokens copied from the approved mockup (docs/reference).
+export const themes = {
+  night: {
+    wall: '#1e1b2e', floor: '#141220', rug: '#231f35', sky: '#0b1026', orb: '#f3eed8', frame: '#2c2842',
+    desk: '#7a5238', deskFront: '#5a3b28', chair: '#2b2640', chairInner: '#342e4d',
+    hills: '#151a36', starOpacity: 0.9,
+    text: '#f4efe6', muted: '#bdb6cc', line: '#3a3452', panel: '#231f36',
+    accent: '#ffb86b', onAccent: '#1e1b2e',
+    wallpaperA: '#2b3a7a', wallpaperB: '#8a4f9a',
+    ambient: 3.0, lamp: 20, sun: 0.0, screenGlow: 5,
+  },
+  day: {
+    wall: '#efe4d6', floor: '#d6c3ab', rug: '#c9b293', sky: '#9fd0f2', orb: '#ffe27a', frame: '#fbf7f1',
+    desk: '#b07a52', deskFront: '#8f5f3e', chair: '#5a4f6b', chairInner: '#6a5e7d',
+    hills: '#7fb27a', starOpacity: 0,
+    text: '#2a2233', muted: '#5a5064', line: '#d8cbb9', panel: '#fffaf3',
+    accent: '#b8501f', onAccent: '#ffffff',
+    wallpaperA: '#8fbaf5', wallpaperB: '#f2b8d4',
+    ambient: 2.6, lamp: 3, sun: 1.2, screenGlow: 0.8,
+  },
+};
+
+// Fixed object colours shared by both themes.
+export const props = {
+  macBody: '#e4e6ea',
+  macChin: '#a9c6e8',
+  macStand: '#c9ccd3',
+  bezel: '#111114',
+  books: ['#d9622b', '#3f6f8f', '#e8c35a', '#7a9c6b', '#8a5fa8', '#c94f6d'],
+  cork: '#c49a6c',
+  corkFrame: '#a97b4f',
+  cards: ['#f6f1e7', '#ffe08a', '#9ed2c6', '#f2b5a7'],
+  pot: '#b85c3c',
+  leaf: '#5fa36b',
+  leaves: ['#4f8a5b', '#5fa36b', '#6fb57b'],
+  mug: '#f2ead9',
+  dark: '#2a2633',
+  shelf: '#5a3b28',
+  box: '#cfc4b4',
+  pins: ['#d9483b', '#3b6fd9', '#d9483b'],
+  shade: '#2f2a3d',
+  bulb: '#ffd79a',
+  lampLight: '#ffcf8a',
+  screenGlow: '#6b8cff',
+  sketchCover: '#3f6f8f',
+  sketchPaper: '#f2ead9',
+  phone: '#1c1c24',
+  phoneScreen: '#2a3d74',
+  star: '#ffffff',
+};

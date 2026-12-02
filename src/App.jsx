@@ -1,0 +1,90 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Canvas } from '@react-three/fiber';
+import Room from './scene/Room.jsx';
+import CameraRig from './scene/CameraRig.jsx';
+import Hotspot from './scene/Hotspot.jsx';
+import Header from './ui/Header.jsx';
+import Panel from './ui/Panel.jsx';
+import FallbackList from './ui/FallbackList.jsx';
+import { sections, overview } from './data/sections.js';
+import { themes } from './theme.js';
+
+function useMedia(query) {
+  const [match, setMatch] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const fn = () => setMatch(mq.matches);
+    mq.addEventListener('change', fn);
+    return () => mq.removeEventListener('change', fn);
+  }, [query]);
+  return match;
+}
+
+function hasWebGL() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
+
+export default function App() {
+  const [activeId, setActiveId] = useState(null);
+  const [night, setNight] = useState(true);
+  const [soundOn, setSoundOn] = useState(false);
+  const [skipped, setSkipped] = useState(false);
+  const reducedMotion = useMedia('(prefers-reduced-motion: reduce)');
+  const narrow = useMedia('(max-width: 700px)');
+  const webgl = useMemo(hasWebGL, []);
+
+  const theme = night ? themes.night : themes.day;
+  const active = sections.find((s) => s.id === activeId) ?? null;
+  const preset = active?.camera ?? overview;
+
+  // Expose theme tokens to CSS.
+  useEffect(() => {
+    const root = document.documentElement;
+    for (const k of ['wall', 'text', 'muted', 'line', 'panel', 'accent', 'onAccent']) {
+      root.style.setProperty(`--${k}`, theme[k]);
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && setActiveId(null);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const select = (id) => {
+    if (id === 'lighting') setNight((n) => !n);
+    setActiveId((cur) => (cur === id && id !== 'lighting' ? null : id));
+  };
+
+  if (skipped || narrow || !webgl) {
+    return <FallbackList canGoBack={webgl && !narrow} onBack={() => setSkipped(false)} />;
+  }
+
+  return (
+    <div className="app">
+      <Canvas
+        shadows
+        flat
+        dpr={[1, 2]}
+        camera={{ position: overview.position, fov: 40 }}
+        onPointerMissed={() => setActiveId(null)}
+        style={{ background: theme.wall }}
+      >
+        <CameraRig preset={preset} parallax={!active || !active.camera} reducedMotion={reducedMotion} />
+        <Room theme={theme} />
+        {sections.map((s) => (
+          <Hotspot key={s.id} section={s} active={s.id === activeId} onSelect={select} />
+        ))}
+      </Canvas>
+
+      <Header soundOn={soundOn} onToggleSound={() => setSoundOn((v) => !v)} onSkip={() => setSkipped(true)} />
+      <Panel section={active} onClose={() => setActiveId(null)} />
+      <div className="hint">Click a glowing object to explore · Move your mouse to look around</div>
+    </div>
+  );
+}
