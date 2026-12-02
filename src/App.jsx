@@ -42,6 +42,26 @@ export default function App() {
   const narrow = useMedia('(max-width: 700px)');
   const webgl = useMemo(hasWebGL, []);
 
+  const show3D = !(skipped || narrow || !webgl);
+
+  // Optional lo-fi loop: off by default, loaded on first use, and silent in the 2D fallback.
+  const lofi = useRef(null);
+  useEffect(() => {
+    if (!soundOn || !show3D) {
+      lofi.current?.stop();
+      return;
+    }
+    let cancelled = false;
+    import('./audio/lofi.js').then(({ createLofi }) => {
+      if (cancelled) return;
+      lofi.current ??= createLofi();
+      lofi.current.start();
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [soundOn, show3D]);
+
   const theme = night ? themes.night : themes.day;
   const active = sections.find((s) => s.id === activeId) ?? null;
   const preset = active?.camera ?? overview;
@@ -96,7 +116,7 @@ export default function App() {
     setItem(itemId);
   };
 
-  if (skipped || narrow || !webgl) {
+  if (!show3D) {
     return <FallbackList canGoBack={webgl && !narrow} onBack={() => setSkipped(false)} />;
   }
 

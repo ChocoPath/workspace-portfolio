@@ -84,15 +84,21 @@ function clickable(onClick) {
   };
 }
 
-// Three tilted leaves, like the mockup's potted plants.
-function Leaves({ scale = 1, ...rest }) {
+// Three tilted leaves, like the mockup's potted plants. They sway gently unless `reduced`.
+function Leaves({ scale = 1, reduced, phase = 0, ...rest }) {
+  const ref = useRef(null);
+  useFrame(({ clock }) => {
+    if (!ref.current) return;
+    const t = clock.elapsedTime + phase;
+    ref.current.rotation.z = reduced ? 0 : Math.sin(t * 0.9) * 0.05 + Math.sin(t * 2.3) * 0.015;
+  });
   const leaves = [
     { x: -0.12, tilt: 0.5, h: 0.3 },
     { x: 0.12, tilt: -0.45, h: 0.32 },
     { x: 0, tilt: 0, h: 0.3 },
   ];
   return (
-    <group scale={scale} {...rest}>
+    <group ref={ref} scale={scale} {...rest}>
       {leaves.map((l, i) => (
         <mesh key={i} position={[l.x, l.h, 0]} rotation={[0, 0, l.tilt]} scale={[0.13, l.h, 0.13]}>
           <sphereGeometry args={[1, 16, 12]} />
@@ -157,7 +163,7 @@ function Bookshelf({ item, reduced, onOpen }) {
         { y: lowerTop, nodes: [] }
       ).nodes}
       <Box args={[0.42, 0.38, 0.35]} position={[-2.94, lowerTop + 0.19, -2.25]} color={props.pot} />
-      <Leaves position={[-2.94, lowerTop + 0.3, -2.25]} scale={0.9} />
+      <Leaves position={[-2.94, lowerTop + 0.3, -2.25]} scale={0.9} reduced={reduced} phase={1.7} />
     </group>
   );
 }
@@ -362,6 +368,58 @@ function Lamp() {
   );
 }
 
+// Two wisps of steam rising from the mug (as in the mockup). Hidden with reduced motion.
+function Steam({ reduced }) {
+  // One material shared by every puff; its colour follows the theme's muted token.
+  const material = useMemo(() => new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.22, depthWrite: false }), []);
+  useEffect(() => () => material.dispose(), [material]);
+  const themed = useThemeColor('muted');
+  themed.current = material;
+  const puffs = useRef([]);
+  const PER_WISP = 18; // many small, faint, overlapping puffs read as a wisp, not dots
+  const RISE = 0.55; // height a puff travels before it fades out
+  useFrame(({ clock }) => {
+    puffs.current.forEach((m, i) => {
+      if (!m) return;
+      const wisp = i % 2;
+      const k = Math.floor(i / 2);
+      // 0..1 progress up the wisp, staggered so puffs follow each other.
+      const p = (clock.elapsedTime * 0.35 + k / PER_WISP + wisp * 0.5) % 1;
+      m.position.set((wisp ? 0.07 : -0.07) + Math.sin(p * 7 + wisp * 2) * 0.05, p * RISE, 0);
+      const size = Math.sin(p * Math.PI) * 0.03; // grow, then shrink away
+      m.scale.setScalar(Math.max(size, 0.0001));
+    });
+  });
+  if (reduced) return null;
+  return (
+    <group position={[2.25, 2.0, -1.2]}>
+      {Array.from({ length: PER_WISP * 2 }, (_, i) => (
+        <mesh key={i} ref={(m) => (puffs.current[i] = m)} material={material}>
+          <sphereGeometry args={[1, 10, 8]} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+// Blinking text cursor at the end of a half-typed message on the phone. Steady with reduced motion.
+function PhoneCaret({ reduced }) {
+  const ref = useRef(null);
+  useFrame(({ clock }) => {
+    if (ref.current) ref.current.visible = reduced || Math.floor(clock.elapsedTime / 0.53) % 2 === 0;
+  });
+  return (
+    <group position={[0, -0.12, 0.027]}>
+      <Box args={[0.2, 0.025, 0.002]} position={[-0.03, 0.06, 0]} color={props.phoneText} />
+      <Box args={[0.12, 0.025, 0.002]} position={[-0.07, 0, 0]} color={props.phoneText} />
+      <mesh ref={ref} position={[0.005, 0, 0]}>
+        <planeGeometry args={[0.012, 0.045]} />
+        <meshBasicMaterial color={props.phoneText} />
+      </mesh>
+    </group>
+  );
+}
+
 function DeskItems({ activeId, reduced, onOpen }) {
   const writingOpen = activeId === 'writing';
   const contactOpen = activeId === 'contact';
@@ -387,6 +445,7 @@ function DeskItems({ activeId, reduced, onOpen }) {
           <meshStandardMaterial color={props.mug} />
         </mesh>
       </group>
+      <Steam reduced={reduced} />
       <Box args={[0.5, 0.1, 0.35]} position={[3.4, 1.61, -1.45]} color={props.dark} />
       {/* Phone: lifts off its stand and turns toward the viewer when Contact is open. */}
       <Eased
@@ -401,10 +460,11 @@ function DeskItems({ activeId, reduced, onOpen }) {
           <planeGeometry args={[0.31, 0.6]} />
           <meshStandardMaterial color={props.phoneScreen} emissive={props.phoneScreen} emissiveIntensity={0.8} />
         </mesh>
+        <PhoneCaret reduced={reduced} />
       </Eased>
       <group position={[4.0, 1.56, -1.9]}>
         <Box args={[0.45, 0.4, 0.45]} position={[0, 0.2, 0]} color={props.pot} />
-        <Leaves position={[0, 0.32, 0]} scale={1.3} />
+        <Leaves position={[0, 0.32, 0]} scale={1.3} reduced={reduced} />
       </group>
     </group>
   );

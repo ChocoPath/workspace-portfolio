@@ -50,6 +50,7 @@ export const props = {
   phoneScreen: '#2a3d74',
   star: '#ffffff',
   ink: '#9aa3b5',
+  phoneText: '#dfe6ff',
 };
 
 // Mac desktop UI (menu bar, icons, dock). Same in both themes; window colours are in themes.
