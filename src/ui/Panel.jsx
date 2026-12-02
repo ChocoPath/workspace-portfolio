@@ -1,7 +1,9 @@
-export default function Panel({ section, onClose }) {
+import SectionContent from './SectionContent.jsx';
+
+export default function Panel({ section, item, onItem, onClose }) {
   if (!section) return null;
   return (
-    <aside className="panel" aria-label={`${section.label} preview`} aria-live="polite">
+    <aside className="panel" aria-label={`${section.label} preview`}>
       <div className="panel-top">
         <span className="panel-eyebrow">{section.object}</span>
         <button type="button" className="panel-close" aria-label="Close preview" onClick={onClose}>
@@ -10,8 +12,14 @@ export default function Panel({ section, onClose }) {
           </svg>
         </button>
       </div>
-      <h2 className="panel-title">{section.label}</h2>
-      <p className="panel-desc">{section.description}</p>
+      {/* Announce the section when it opens; the interactive content below isn't a live region. */}
+      <div aria-live="polite">
+        <h2 className="panel-title">{section.label}</h2>
+        <p className="panel-desc">{section.description}</p>
+      </div>
+      <div className="panel-body">
+        <SectionContent id={section.id} mode="panel" item={item} onItem={onItem} />
+      </div>
     </aside>
   );
 }

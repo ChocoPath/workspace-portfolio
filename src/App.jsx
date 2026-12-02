@@ -32,6 +32,8 @@ function hasWebGL() {
 
 export default function App() {
   const [activeId, setActiveId] = useState(null);
+  // The selected thing inside the active section (a book spine, a corkboard card), or null.
+  const [item, setItem] = useState(null);
   const [night, setNight] = useState(true);
   const [soundOn, setSoundOn] = useState(false);
   const [skipped, setSkipped] = useState(false);
@@ -64,8 +66,19 @@ export default function App() {
     }
   }, [activeId]);
 
+  const close = () => {
+    setActiveId(null);
+    setItem(null);
+  };
+
   useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && setActiveId(null);
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      // Don't throw away a half-written message in the contact form.
+      if (e.target.closest?.('input, textarea')) return;
+      setActiveId(null);
+      setItem(null);
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
@@ -73,6 +86,13 @@ export default function App() {
   const select = (id) => {
     if (id === 'lighting') setNight((n) => !n);
     setActiveId((cur) => (cur === id && id !== 'lighting' ? null : id));
+    setItem(null);
+  };
+
+  // Clicking an object in the scene opens its section (never toggles it closed) and selects the item.
+  const openItem = (id, itemId = null) => {
+    setActiveId(id);
+    setItem(itemId);
   };
 
   if (skipped || narrow || !webgl) {
@@ -86,11 +106,11 @@ export default function App() {
         flat
         dpr={[1, 2]}
         camera={{ position: overview.position, fov: 40 }}
-        onPointerMissed={() => setActiveId(null)}
+        onPointerMissed={close}
         style={{ background: theme.wall }}
       >
         <CameraRig preset={preset} parallax={!active || !active.camera} reducedMotion={reducedMotion} />
-        <Room theme={theme} />
+        <Room theme={theme} activeId={activeId} item={item} reducedMotion={reducedMotion} onOpen={openItem} />
         <MacScreen theme={theme} active={activeId === 'projects'} onActivate={() => select('projects')} />
         {sections.map((s) => (
           <Hotspot key={s.id} section={s} active={s.id === activeId} onSelect={select} />
@@ -98,7 +118,7 @@ export default function App() {
       </Canvas>
 
       <Header soundOn={soundOn} onToggleSound={() => setSoundOn((v) => !v)} onSkip={() => setSkipped(true)} />
-      <Panel section={active} onClose={() => setActiveId(null)} />
+      <Panel section={active} item={item} onItem={setItem} onClose={close} />
       <div className="hint">Click a glowing object to explore · Move your mouse to look around</div>
     </div>
   );

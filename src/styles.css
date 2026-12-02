@@ -70,6 +70,39 @@ body {
 }
 .panel-title { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
 .panel-desc { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.panel { max-height: calc(100% - 72px - 96px - 16px); }
+.panel-body { overflow-y: auto; min-height: 0; margin: 0 -24px -24px; padding: 4px 24px 24px; }
+.panel-body:empty { display: none; }
+
+/* Section content (src/ui/SectionContent.jsx), used in the panel and the 2D fallback. */
+.panel-body h3, .fallback-section h3 { margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 17px; }
+.panel-body p, .fallback-section p { margin: 0 0 6px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.content-items { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.content-items > li + li { padding-top: 14px; border-top: 1px solid var(--line); }
+.content-link { color: var(--accent); font-weight: 600; font-size: 14px; }
+.content-hint { margin: 0; font-size: 13px; color: var(--muted); }
+.content-socials { margin: 8px 0 12px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.content-socials p { margin: 0; }
+
+.chips { margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  min-height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid var(--line);
+  background: transparent; color: var(--text); font: 500 13px Inter, sans-serif; cursor: pointer;
+}
+.chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--onAccent); }
+.detail { padding: 14px; border-radius: 12px; border: 1px solid var(--line); }
+
+.contact-form { display: flex; flex-direction: column; gap: 6px; }
+.contact-form label { font-size: 13px; font-weight: 600; }
+.contact-form input, .contact-form textarea {
+  font: 14px Inter, sans-serif; color: var(--text); background: transparent;
+  border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; resize: vertical;
+}
+.contact-form .skip-btn { align-self: flex-start; margin-top: 8px; }
+.chip:focus-visible, .contact-form input:focus-visible, .contact-form textarea:focus-visible,
+.content-link:focus-visible, .fallback-section a:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+}
 
 .hint {
   position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
@@ -170,5 +203,4 @@ body {
 .fallback-section h3 { margin: 16px 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
 .fallback-section h4 { margin: 0 0 4px; font-size: 16px; }
 .fallback-section a { color: var(--accent); font-weight: 600; }
-.fallback-items { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
-.fallback-items h3 { margin-top: 0; }
+.content-items h3 { margin-top: 0; }

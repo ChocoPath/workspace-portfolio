@@ -58,7 +58,8 @@ export const sections = [
     object: 'Phone',
     description: 'The phone lifts and turns toward you, showing your email, socials and a short message form.',
     hotspot: [3.4, 2.5, -1.5],
-    camera: { position: [3.1, 2.4, 0.6], target: [3.4, 1.98, -1.5] },
+    // Frames the phone after it lifts off its stand (Room.jsx, DeskItems).
+    camera: { position: [3.1, 2.55, 1.0], target: [3.3, 2.4, -1.0] },
   },
 ];
 
@@ -93,3 +94,40 @@ export const desktopIcons = [
   { id: 'resume', label: 'Resume.pdf', kind: 'doc' },
   { id: 'playground', label: 'Playground', kind: 'folder' },
 ];
+
+// About & skills: one entry per book spine on the upper shelf, left to right (skills[i] is spine i).
+// The shelf has 6 spines; any extra entries appear in the lists but not as books.
+export const skills = [1, 2, 3, 4, 5, 6].map((n) => ({
+  id: `skill-${n}`,
+  name: `[Skill or tool ${n}]`,
+  experience: '[Years of experience]',
+  summary: '[How you use it and what you have made with it.]',
+  links: [{ label: '[Example link]', url: null }],
+}));
+
+// Side projects: one entry per corkboard card, in the mockup's order (cards[i] is card i).
+export const sideProjects = [1, 2, 3, 4].map((n) => ({
+  id: `side-${n}`,
+  title: `[Side project ${n}]`,
+  kind: '[Experiment, award or testimonial]',
+  details: '[Details shown on the back of the card.]',
+  link: null,
+}));
+
+export const posts = [1, 2, 3].map((n) => ({
+  id: `post-${n}`,
+  title: `[Post title ${n}]`,
+  date: '[Date]',
+  summary: '[One-sentence summary of the post.]',
+  link: null,
+}));
+
+// email: set to your address to enable the mailto link and the message form.
+export const contact = {
+  email: null,
+  socials: [
+    { label: '[Social network]', url: null },
+    { label: '[Social network]', url: null },
+    { label: '[Social network]', url: null },
+  ],
+};
