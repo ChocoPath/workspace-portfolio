@@ -7,6 +7,7 @@ export const themes = {
     text: '#f4efe6', muted: '#bdb6cc', line: '#3a3452', panel: '#231f36',
     accent: '#ffb86b', onAccent: '#1e1b2e',
     wallpaperA: '#2b3a7a', wallpaperB: '#8a4f9a',
+    winBg: '#1f2233', winBar: '#2a2e44', winText: '#e8e6f0', winLine: '#4a4f6a',
     ambient: 3.0, lamp: 20, sun: 0.0, screenGlow: 5,
   },
   day: {
@@ -16,6 +17,7 @@ export const themes = {
     text: '#2a2233', muted: '#5a5064', line: '#d8cbb9', panel: '#fffaf3',
     accent: '#b8501f', onAccent: '#ffffff',
     wallpaperA: '#8fbaf5', wallpaperB: '#f2b8d4',
+    winBg: '#ffffff', winBar: '#eceef3', winText: '#2a2233', winLine: '#d3d7e0',
     ambient: 2.6, lamp: 3, sun: 1.2, screenGlow: 0.8,
   },
 };
@@ -47,4 +49,17 @@ export const props = {
   phone: '#1c1c24',
   phoneScreen: '#2a3d74',
   star: '#ffffff',
+};
+
+// Mac desktop UI (menu bar, icons, dock). Same in both themes; window colours are in themes.
+export const desktop = {
+  menuText: '#ffffff',
+  folder: '#6fb3f2',
+  doc: '#ffffff',
+  docFold: '#d9dde6',
+  docLines: ['#d9622b', '#b3b7c0'],
+  traffic: ['#ff6b5b', '#ffc94a', '#4ad07a'],
+  dock: ['#4a90e2', '#f2f2f2', '#ff8a5b', '#4ad07a', '#ffc94a', '#8a5fa8', '#2a2a33', '#ff5b7a'],
+  dockTrash: '#c9ccd3',
+  focus: '#ffb86b',
 };

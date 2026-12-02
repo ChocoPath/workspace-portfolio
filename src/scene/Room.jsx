@@ -7,6 +7,9 @@ import * as THREE from 'three';
 import { RoundedBox } from '@react-three/drei';
 import { props } from '../theme.js';
 
+// The Mac's display area, shared with MacScreen.jsx so the desktop UI lines up with the glass.
+export const SCREEN = { position: [0, 3.01, -1.825], width: 3.4, height: 1.31 };
+
 function Box({ args, color, emissive, emissiveIntensity = 0, ...rest }) {
   return (
     <mesh castShadow receiveShadow {...rest}>
@@ -226,9 +229,9 @@ function Mac({ theme }) {
       <Box args={[3.6, 1.44, 0.1]} position={[0, 3.04, -1.9]} color={props.macBody} />
       <Box args={[3.6, 0.32, 0.11]} position={[0, 2.16, -1.9]} color={props.macChin} />
       <Box args={[3.47, 1.38, 0.02]} position={[0, 3.01, -1.84]} color={props.bezel} />
-      {/* Screen: replace with <Html transform occlude> desktop UI (roadmap step 2) */}
-      <mesh position={[0, 3.01, -1.825]}>
-        <planeGeometry args={[3.4, 1.31]} />
+      {/* Wallpaper behind the desktop UI (MacScreen.jsx); shows if the HTML is hidden. */}
+      <mesh position={SCREEN.position}>
+        <planeGeometry args={[SCREEN.width, SCREEN.height]} />
         <meshBasicMaterial map={wallpaper} toneMapped={false} />
       </mesh>
       <pointLight position={[0, 3.0, -0.9]} color={props.screenGlow} intensity={theme.screenGlow} distance={7} />

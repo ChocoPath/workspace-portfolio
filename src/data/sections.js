@@ -33,7 +33,8 @@ export const sections = [
     description:
       'The camera glides into the Mac screen, which becomes a working desktop. Double-click a folder to open a project like an app window, or open Resume.pdf.',
     hotspot: [0, 3.62, -1.8],
-    camera: { position: [0, 3.01, 2.3], target: [0, 3.01, -1.9] },
+    // Off-centre so the preview panel (bottom-left) doesn't cover the screen.
+    camera: { position: [-0.75, 3.01, 2.73], target: [-0.75, 3.01, -1.9] },
   },
   {
     id: 'writing',
@@ -59,4 +60,36 @@ export const sections = [
     hotspot: [3.4, 2.5, -1.5],
     camera: { position: [3.1, 2.4, 0.6], target: [3.4, 1.98, -1.5] },
   },
+];
+
+// Content for the Mac desktop (projects section). Shown on the 3D screen and in the 2D fallback.
+// Everything in [BRACKETS] is placeholder copy for the owner to replace.
+// thumb: index into props.cards in theme.js, matching the mockup's thumbnail colours.
+export const projects = [
+  { id: 'project-1', title: '[Project one]', meta: '[Role] · [Year]', summary: '[One-paragraph summary of the project.]', link: null, thumb: 3 },
+  { id: 'project-2', title: '[Project two]', meta: '[Role] · [Year]', summary: '[One-paragraph summary of the project.]', link: null, thumb: 2 },
+  { id: 'project-3', title: '[Project three]', meta: '[Role] · [Year]', summary: '[One-paragraph summary of the project.]', link: null, thumb: 1 },
+];
+
+export const caseStudies = [
+  { id: 'case-1', title: '[Case study title]', summary: '[What the problem was and what changed.]', link: null },
+  { id: 'case-2', title: '[Case study title]', summary: '[What the problem was and what changed.]', link: null },
+];
+
+export const playground = {
+  summary: '[Experiments, prototypes and small tools go here.]',
+};
+
+// Set to a URL (e.g. '/resume.pdf' in public/) to make Resume.pdf open the CV.
+export const resume = {
+  url: null,
+  summary: '[Add your CV as public/resume.pdf and set resume.url.]',
+};
+
+// Desktop icons, top-right of the screen, in the mockup's order.
+export const desktopIcons = [
+  { id: 'projects', label: 'Projects', kind: 'folder' },
+  { id: 'case-studies', label: 'Case studies', kind: 'folder' },
+  { id: 'resume', label: 'Resume.pdf', kind: 'doc' },
+  { id: 'playground', label: 'Playground', kind: 'folder' },
 ];

@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import Room from './scene/Room.jsx';
 import CameraRig from './scene/CameraRig.jsx';
 import Hotspot from './scene/Hotspot.jsx';
+import MacScreen from './scene/MacScreen.jsx';
 import Header from './ui/Header.jsx';
 import Panel from './ui/Panel.jsx';
 import FallbackList from './ui/FallbackList.jsx';
@@ -50,6 +51,19 @@ export default function App() {
     }
   }, [theme]);
 
+  // When a section closes and focus was left on nothing (panel close button removed) or inside
+  // the Mac desktop (now inert), return it to that section's hotspot.
+  const prevActive = useRef(null);
+  useEffect(() => {
+    const prev = prevActive.current;
+    prevActive.current = activeId;
+    if (!prev || activeId) return;
+    const el = document.activeElement;
+    if (!el || el === document.body || el.closest('.mac')) {
+      document.querySelector(`[data-hotspot="${prev}"]`)?.focus({ preventScroll: true });
+    }
+  }, [activeId]);
+
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && setActiveId(null);
     window.addEventListener('keydown', onKey);
@@ -77,6 +91,7 @@ export default function App() {
       >
         <CameraRig preset={preset} parallax={!active || !active.camera} reducedMotion={reducedMotion} />
         <Room theme={theme} />
+        <MacScreen theme={theme} active={activeId === 'projects'} onActivate={() => select('projects')} />
         {sections.map((s) => (
           <Hotspot key={s.id} section={s} active={s.id === activeId} onSelect={select} />
         ))}

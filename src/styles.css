@@ -19,6 +19,9 @@ body {
 
 .app { position: fixed; inset: 0; }
 
+/* Overlay UI sits above the 3D-anchored HTML (hotspots, Mac screen). */
+.header, .panel, .hint { z-index: 30; }
+
 .header {
   position: absolute; top: 0; left: 0; right: 0; height: 72px; padding: 0 40px;
   display: flex; align-items: center; justify-content: space-between; pointer-events: none;
@@ -83,6 +86,89 @@ body {
 .fallback-section p { margin: 0 0 8px; line-height: 1.55; color: var(--muted); }
 .placeholder { font-style: italic; }
 
+/* Mac desktop (src/scene/MacScreen.jsx). Sizes are in desktop px (1020 x 393). */
+.mac {
+  position: relative; overflow: hidden; color: var(--menu-text); cursor: pointer;
+  background: linear-gradient(to bottom right, var(--wall-a), var(--wall-b));
+  font: 16px/1.4 Inter, system-ui, sans-serif; user-select: none;
+}
+.mac.is-active { cursor: default; }
+.mac-inner { position: absolute; inset: 0; }
+.mac button { font: inherit; color: inherit; cursor: pointer; }
+.mac :focus-visible { outline: 3px solid var(--mac-focus); outline-offset: 2px; }
+.mac .mac-inner:focus-visible { outline-offset: -3px; }
+
+.mac-menubar {
+  position: absolute; top: 0; left: 0; right: 0; height: 27px; padding: 0 18px 0 18px;
+  display: flex; align-items: center; gap: 14px; font-size: 15px;
+  background: color-mix(in srgb, var(--menu-text) 22%, transparent);
+}
+.mac-menubar-dot { width: 8px; height: 8px; border-radius: 4px; background: var(--menu-text); opacity: 0.9; }
+.mac-menubar-items { display: flex; gap: 22px; }
+.mac-clock { margin-left: auto; }
+
+.mac-icons {
+  position: absolute; top: 52px; left: 752px; width: 252px; margin: 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: 1fr 1fr; row-gap: 20px;
+}
+.mac-icon {
+  width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 8px 4px; border: none; border-radius: 10px; background: transparent;
+}
+.mac-icon.is-selected { background: color-mix(in srgb, var(--menu-text) 22%, transparent); }
+.mac-icon-img { height: 62px; width: auto; }
+.mac-icon-label { font-size: 15px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+
+.mac-win {
+  position: absolute; border-radius: 13px; overflow: hidden;
+  background: var(--win-bg); color: var(--win-text); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+}
+.mac-win-bar {
+  position: relative; height: 38px; padding: 0 14px; display: flex; align-items: center; gap: 10px;
+  background: var(--win-bar);
+}
+.mac-dot { width: 14px; height: 14px; padding: 0; border: none; border-radius: 7px; flex: none; }
+.mac-win-title {
+  position: absolute; left: 90px; right: 90px; margin: 0; text-align: center;
+  font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mac-win-body { padding: 22px 27px 24px; font-size: 15px; }
+.mac-win-body p { margin: 0 0 8px; }
+.mac-muted { color: color-mix(in srgb, var(--win-text) 60%, transparent); }
+.mac-link { color: inherit; font-weight: 600; }
+
+.mac-thumbs { margin: 0; padding: 0; list-style: none; display: flex; gap: 19px; }
+.mac-thumb {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 167px;
+  padding: 0; border: none; background: none; text-align: left;
+}
+.mac-thumb-img { width: 167px; height: 119px; border-radius: 11px; }
+.mac-thumb:hover .mac-thumb-img { box-shadow: 0 0 0 3px var(--win-line); }
+.mac-thumb-title { font-size: 14px; font-weight: 600; }
+.mac-thumb-meta { font-size: 13px; color: color-mix(in srgb, var(--win-text) 60%, transparent); }
+
+.mac-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.mac-list li { padding-bottom: 12px; border-bottom: 1px solid var(--win-line); }
+.mac-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.mac-list strong { display: block; margin-bottom: 4px; }
+
+.mac-project { display: flex; gap: 22px; align-items: flex-start; }
+.mac-project-img { flex: none; width: 190px; height: 136px; border-radius: 11px; }
+
+.mac-dock {
+  position: absolute; left: 50%; bottom: 13px; transform: translateX(-50%); z-index: 100;
+  height: 43px; padding: 0 22px; display: flex; align-items: center; gap: 16px; border-radius: 13px;
+  background: color-mix(in srgb, var(--menu-text) 30%, transparent);
+}
+.mac-dock-app { width: 27px; height: 27px; border-radius: 8px; }
+.mac-dock-sep { width: 2px; height: 27px; background: var(--menu-text); opacity: 0.5; }
+
 @media (prefers-reduced-motion: reduce) {
   body { transition: none; }
 }
+
+.fallback-section h3 { margin: 16px 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
+.fallback-section h4 { margin: 0 0 4px; font-size: 16px; }
+.fallback-section a { color: var(--accent); font-weight: 600; }
+.fallback-items { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.fallback-items h3 { margin-top: 0; }
