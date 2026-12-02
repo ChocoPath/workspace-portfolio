@@ -16,6 +16,8 @@ A cozy desk scene seen from the front, slightly above desk height. Night mode is
 | Sketchbook | desk, left of centre | stacked/closed |
 | Corkboard | back wall, above-left of the Mac | 4 pinned cards |
 | Mac (all-in-one) | desk, centre | silver body, pastel-blue lower panel, slanted stand, white keyboard (full keycaps) + mouse on a pad; **no logo** |
+| Laptop | desk, back left | open, lid facing the viewer, covered in generic DevOps text stickers (no trademarked logos) |
+| Raspberry Pi cluster | desk, right of the mug | three stacked boards, brass standoffs, blinking activity LEDs |
 | Mug | desk, right of Mac | steam rising |
 | Phone on stand | desk, right | screen lit |
 | Window | back wall, right | night sky with moon/stars ↔ daytime sky with sun and hills |

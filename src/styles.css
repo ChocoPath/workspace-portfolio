@@ -245,9 +245,34 @@ body {
 .mac-dock-app { width: 27px; height: 27px; border-radius: 8px; }
 .mac-dock-sep { width: 2px; height: 27px; background: var(--menu-text); opacity: 0.5; }
 
+/* Dock Terminal button and the Terminal window (src/scene/Terminal.jsx). */
+.mac-dock-terminal {
+  padding: 0; border: none; display: grid; place-items: center;
+  font: 700 11px/1 ui-monospace, Menlo, monospace; color: var(--term-ok) !important;
+}
+.mac-dock-terminal:hover { transform: translateY(-3px); }
+.mac-win:has(.term) .mac-win-body { background: var(--term-bg); color: var(--term-text); padding: 14px 18px 16px; }
+.term { font: 13px/1.5 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; cursor: text; min-height: 200px; }
+.term-line { margin: 0; font: inherit; white-space: pre; }
+.term-line.is-muted { color: var(--term-muted); }
+.term-prompt { color: var(--term-prompt); margin-right: 8px; }
+.term-ok { color: var(--term-ok); }
+.term-input-row { display: flex; align-items: baseline; }
+.term-input {
+  flex: 1; min-width: 0; padding: 0; border: none; outline: none; background: transparent;
+  font: inherit; color: var(--term-text); caret-color: var(--term-ok);
+}
+.mac .term-input:focus-visible { outline: none; }
+.term-caret {
+  display: inline-block; width: 8px; height: 15px; margin-left: 1px; vertical-align: -2px;
+  background: var(--term-text); animation: term-blink 1.06s steps(1) infinite;
+}
+@keyframes term-blink { 50% { opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   body, .header, .panel, .hint, .hotspot, .skip-btn, .icon-btn, .panel-close, .chip,
   .contact-form input, .contact-form textarea, .mac-win, .mac-win-bar, .detail, .mac::before { transition: none; }
+  .term-caret { animation: none; }
 }
 
 .fallback-section h3 { margin: 16px 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; }

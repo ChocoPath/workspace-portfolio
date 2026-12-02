@@ -58,6 +58,18 @@ export const props = {
   mousePad: '#3a3550',
   moonCrater: '#d9d2b8',
   cloud: '#ffffff',
+  laptop: '#8d939e',
+  laptopBase: '#a3a9b3',
+  stickers: ['#ffb86b', '#6fb3f2', '#4ad07a', '#ff6b8a', '#f2ead9', '#8a5fa8', '#ffe08a', '#2a2a33'],
+  stickerInk: '#1e1b2e',
+  stickerInkLight: '#ffffff',
+  pcb: '#2f7d4f',
+  chip: '#1d1f24',
+  port: '#b9bec6',
+  standoff: '#c9a24a',
+  ledGreen: '#4ad07a',
+  ledRed: '#ff5b5b',
+  cable: '#2a2633',
 };
 
 // Mac desktop UI (menu bar, icons, dock). Same in both themes; window colours are in themes.
@@ -71,4 +83,10 @@ export const desktop = {
   dock: ['#4a90e2', '#f2f2f2', '#ff8a5b', '#4ad07a', '#ffc94a', '#8a5fa8', '#2a2a33', '#ff5b7a'],
   dockTrash: '#c9ccd3',
   focus: '#ffb86b',
+  terminalBg: '#14161f',
+  terminalText: '#d8dee9',
+  terminalPrompt: '#4ad07a',
+  terminalPath: '#6fb3f2',
+  terminalMuted: '#8a93a6',
+  terminalRunning: '#4ad07a',
 };

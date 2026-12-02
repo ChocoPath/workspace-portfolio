@@ -168,6 +168,16 @@ export const playground = [
   },
 ];
 
+// Terminal on the Mac (dock): types `kubectl get pods` on open, one pod per project.
+// Pod names come from the project ids above; the rest is set dressing.
+export const terminal = {
+  user: 'quaye',
+  host: 'desk',
+  namespace: 'portfolio',
+  // Desk stickers on the laptop lid (generic text, no trademarked logos).
+  stickers: ['kubectl apply -f', 'YAML', 'it works on my machine', '$ sudo !!', 'CI/CD', '</>', 'ship it', 'on-call'],
+};
+
 // Set url to a PDF in public/ (e.g. '/resume.pdf') to make Resume.pdf open the CV.
 export const resume = {
   url: null,

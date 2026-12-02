@@ -11,6 +11,7 @@ import { skills, sideProjects } from '../data/sections.js';
 import { useThemeColor, useThemeMix, useThemeNumber } from './themeFade.jsx';
 import Sky from './Sky.jsx';
 import { Keyboard, Mouse } from './Peripherals.jsx';
+import { Laptop, PiCluster } from './DevOpsDesk.jsx';
 
 // The Mac's display area, shared with MacScreen.jsx so the desktop UI lines up with the glass.
 export const SCREEN = { position: [0, 3.01, -1.825], width: 3.4, height: 1.31 };
@@ -504,6 +505,8 @@ export default function Room({ activeId, item, reducedMotion, onOpen, onToggleNi
       <Desk />
       <Mac reduced={reducedMotion} />
       <Lamp />
+      <Laptop position={[-3.05, 1.56, -1.75]} rotation={[0, 0.25, 0]} />
+      <PiCluster position={[2.86, 1.56, -1.3]} rotation={[0, -0.35, 0]} reduced={reducedMotion} />
       <DeskItems activeId={activeId} reduced={reducedMotion} onOpen={onOpen} />
       <Chair />
     </group>

@@ -147,7 +147,13 @@ export default function App() {
             onToggleNight={() => select('lighting')}
           />
         </ThemeFade>
-        <MacScreen theme={theme} night={night} active={activeId === 'projects'} onActivate={() => select('projects')} />
+        <MacScreen
+          theme={theme}
+          night={night}
+          active={activeId === 'projects'}
+          reduced={reducedMotion}
+          onActivate={() => select('projects')}
+        />
         {sections.map((s) => (
           <Hotspot key={s.id} section={s} active={s.id === activeId} onSelect={select} />
         ))}
