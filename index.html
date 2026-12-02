@@ -10,8 +10,69 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
       rel="stylesheet"
     />
+    <!--
+      Boot screen: shown instantly while the JS downloads, so its CSS lives here rather than in
+      styles.css. src/boot.js finishes and removes it once the 3D scene has drawn.
+      Colours mirror theme.js: props.bezel (screen off), night text/muted/accent, desktop.terminalPrompt.
+    -->
+    <style>
+      .boot {
+        position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+        background: #111114; color: #f4efe6; transition: opacity 0.5s ease;
+        font: 13px/1.6 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      }
+      .boot.is-hidden { opacity: 0; pointer-events: none; }
+      .boot-inner { width: min(460px, calc(100vw - 48px)); }
+      .boot-led {
+        width: 10px; height: 10px; border-radius: 50%; margin-bottom: 22px; background: #ffb86b;
+        box-shadow: 0 0 12px #ffb86b; animation: boot-pulse 1.6s ease-in-out infinite;
+      }
+      .boot-log { margin: 0; padding: 0; list-style: none; min-height: 13em; color: #bdb6cc; }
+      .boot-log li { white-space: pre; overflow: hidden; text-overflow: ellipsis; opacity: 0; animation: boot-line 0.01s forwards; }
+      .boot-log b { color: #4ad07a; font-weight: 600; }
+      .boot-log li:nth-child(1) { animation-delay: 0.1s; }
+      .boot-log li:nth-child(2) { animation-delay: 0.3s; }
+      .boot-log li:nth-child(3) { animation-delay: 0.5s; }
+      .boot-log li:nth-child(4) { animation-delay: 0.75s; }
+      .boot-log li:nth-child(5) { animation-delay: 0.95s; }
+      .boot-log li:nth-child(6) { animation-delay: 1.2s; }
+      .boot-log li.boot-ready { color: #f4efe6; animation-delay: 0s; display: none; }
+      .boot.is-done .boot-ready { display: list-item; }
+      .boot-bar { height: 3px; margin-top: 18px; border-radius: 2px; background: #2a2633; overflow: hidden; }
+      .boot-bar::before {
+        content: ''; display: block; height: 100%; width: 35%; border-radius: 2px; background: #ffb86b;
+        animation: boot-bar 1.2s ease-in-out infinite;
+      }
+      .boot.is-done .boot-bar::before { width: 100%; animation: none; }
+      .boot-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      @keyframes boot-line { to { opacity: 1; } }
+      @keyframes boot-pulse { 50% { opacity: 0.35; box-shadow: 0 0 4px #ffb86b; } }
+      @keyframes boot-bar { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+      @media (prefers-reduced-motion: reduce) {
+        .boot { transition: none; }
+        .boot-log li { opacity: 1; animation: none; }
+        .boot-led, .boot-bar::before { animation: none; }
+        .boot-bar::before { width: 100%; }
+      }
+    </style>
   </head>
   <body>
+    <div id="boot" class="boot" role="status">
+      <div class="boot-inner">
+        <div class="boot-led" aria-hidden="true"></div>
+        <span class="boot-sr" id="boot-status">Loading the portfolio…</span>
+        <ul class="boot-log" aria-hidden="true">
+          <li>[  <b>OK</b>  ] Started desk-lamp.service</li>
+          <li>[  <b>OK</b>  ] Mounted /home/desk/projects</li>
+          <li>[  <b>OK</b>  ] Started coffee-brewer.service</li>
+          <li>[  <b>OK</b>  ] Reached target network-online.target</li>
+          <li>[  <b>OK</b>  ] Started k3s on pi-node-1, pi-node-2, pi-node-3</li>
+          <li>[  <b>OK</b>  ] Starting portfolio.service…</li>
+          <li class="boot-ready">[  <b>OK</b>  ] Ready. Powering on the desk.</li>
+        </ul>
+        <div class="boot-bar" aria-hidden="true"></div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

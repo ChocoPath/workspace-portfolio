@@ -102,7 +102,7 @@ function Placeholder({ link, label, children }) {
 
 // Rendered inside <Html>, which has its own React root, so effects here run after the
 // desktop's DOM has updated (e.g. after `inert` is removed).
-function Desktop({ theme, night, active, reduced, onActivate }) {
+function Desktop({ theme, night, active, reduced, powered = true, onActivate }) {
   const region = useRef(null);
   // Opening the section moves focus into the desktop, so keyboard users land on the icons.
   useEffect(() => {
@@ -238,6 +238,7 @@ function Desktop({ theme, night, active, reduced, onActivate }) {
     '--win-text': theme.winText,
     '--win-line': theme.winLine,
     '--mac-focus': desktop.focus,
+    '--screen-off': props.bezel,
     '--term-bg': desktop.terminalBg,
     '--term-text': desktop.terminalText,
     '--term-prompt': desktop.terminalPrompt,
@@ -249,7 +250,7 @@ function Desktop({ theme, night, active, reduced, onActivate }) {
     <>
       {/* In the overview the desktop is a picture: not focusable, and a click opens the section. */}
       <div
-        className={`mac${active ? ' is-active' : ''}${night ? '' : ' is-day'}`}
+        className={`mac${active ? ' is-active' : ''}${night ? '' : ' is-day'}${powered ? '' : ' is-off'}`}
         style={vars}
         onClick={(e) => {
           // Keep clicks (and double-clicks, below) from reaching the canvas, where they'd count

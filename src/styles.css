@@ -245,6 +245,16 @@ body {
 .mac-dock-app { width: 27px; height: 27px; border-radius: 8px; }
 .mac-dock-sep { width: 2px; height: 27px; background: var(--menu-text); opacity: 0.5; }
 
+/* Power-on after the boot screen (index.html, src/boot.js). The Mac screen lights up after the
+   lamp (powerCurves in src/scene/themeFade.jsx), then the hotspot labels appear. */
+.mac::after {
+  content: ''; position: absolute; inset: 0; z-index: 1000; pointer-events: none;
+  background: var(--screen-off); opacity: 0; transition: opacity 0.6s ease 0.75s;
+}
+.mac.is-off::after { opacity: 1; transition: none; }
+.hotspot { opacity: 1; transition: background-color 0.6s, color 0.6s, border-color 0.6s, opacity 0.5s ease 1.3s; }
+.app.is-booting .hotspot { opacity: 0; transition: none; }
+
 /* Dock Terminal button and the Terminal window (src/scene/Terminal.jsx). */
 .mac-dock-terminal {
   padding: 0; border: none; display: grid; place-items: center;
@@ -273,6 +283,7 @@ body {
   body, .header, .panel, .hint, .hotspot, .skip-btn, .icon-btn, .panel-close, .chip,
   .contact-form input, .contact-form textarea, .mac-win, .mac-win-bar, .detail, .mac::before { transition: none; }
   .term-caret { animation: none; }
+  .mac::after, .hotspot { transition: none; }
 }
 
 .fallback-section h3 { margin: 16px 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; }

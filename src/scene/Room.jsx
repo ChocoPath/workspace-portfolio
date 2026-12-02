@@ -8,7 +8,7 @@ import { useFrame } from '@react-three/fiber';
 import { RoundedBox } from '@react-three/drei';
 import { props, themes } from '../theme.js';
 import { skills, sideProjects } from '../data/sections.js';
-import { useThemeColor, useThemeMix, useThemeNumber } from './themeFade.jsx';
+import { useThemeColor, useThemeMix, useThemeNumber, usePower, powerCurves } from './themeFade.jsx';
 import Sky from './Sky.jsx';
 import { Keyboard, Mouse } from './Peripherals.jsx';
 import { Laptop, PiCluster } from './DevOpsDesk.jsx';
@@ -293,7 +293,8 @@ function Mac({ reduced }) {
   const dayMat = useRef(null);
   const glow = useRef(null);
   useThemeMix((t) => dayMat.current && (dayMat.current.opacity = t));
-  useThemeNumber('screenGlow', (v) => glow.current && (glow.current.intensity = v));
+  const power = usePower();
+  useThemeNumber('screenGlow', (v) => glow.current && (glow.current.intensity = v * powerCurves.screen(power())));
   // Proportions follow the mockup: 3.6 wide, 1.76 tall (body + chin).
   return (
     <group name="projects">
@@ -320,7 +321,15 @@ function Mac({ reduced }) {
 
 function Lamp() {
   const light = useRef(null);
-  useThemeNumber('lamp', (v) => light.current && (light.current.intensity = v));
+  const bulbMat = useRef(null);
+  const power = usePower();
+  const bulbOff = useMemo(() => new THREE.Color(props.shade), []);
+  const bulbOn = useMemo(() => new THREE.Color(props.bulb), []);
+  useThemeNumber('lamp', (v) => {
+    const on = powerCurves.lamp(power());
+    if (light.current) light.current.intensity = v * on;
+    bulbMat.current?.color.lerpColors(bulbOff, bulbOn, on);
+  });
   // Points in the lamp's local space, origin at the base (x, y only).
   const elbow = [0.31, 1.03];
   const joint = [0.88, 1.32];
@@ -340,7 +349,7 @@ function Lamp() {
       </mesh>
       <mesh position={[bulb[0], bulb[1], 0]}>
         <sphereGeometry args={[0.12, 16, 12]} />
-        <meshBasicMaterial color={props.bulb} toneMapped={false} />
+        <meshBasicMaterial ref={bulbMat} color={props.bulb} toneMapped={false} />
       </mesh>
       <pointLight
         ref={light}
@@ -474,8 +483,9 @@ function Chair() {
 export default function Room({ activeId, item, reducedMotion, onOpen, onToggleNight }) {
   const ambient = useRef(null);
   const sun = useRef(null);
-  useThemeNumber('ambient', (v) => ambient.current && (ambient.current.intensity = v));
-  useThemeNumber('sun', (v) => sun.current && (sun.current.intensity = v));
+  const power = usePower();
+  useThemeNumber('ambient', (v) => ambient.current && (ambient.current.intensity = v * powerCurves.ambient(power())));
+  useThemeNumber('sun', (v) => sun.current && (sun.current.intensity = v * powerCurves.sun(power())));
   const wallMat = useThemeColor('wall');
   const floorMat = useThemeColor('floor');
   const rugMat = useThemeColor('rug');

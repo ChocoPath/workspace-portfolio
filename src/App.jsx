@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { Canvas, useFrame } from '@react-three/fiber';
 import Room from './scene/Room.jsx';
 import CameraRig, { DESIGN } from './scene/CameraRig.jsx';
 import Hotspot from './scene/Hotspot.jsx';
@@ -10,6 +10,17 @@ import Panel from './ui/Panel.jsx';
 import FallbackList from './ui/FallbackList.jsx';
 import { sections, overview } from './data/sections.js';
 import { themes } from './theme.js';
+import { finishBoot } from './boot.js';
+
+// Calls onReady once the scene has drawn a couple of frames (shaders compiled, nothing blank).
+function FirstFrames({ onReady }) {
+  const frames = useRef(0);
+  useFrame(() => {
+    frames.current += 1;
+    if (frames.current === 3) onReady();
+  });
+  return null;
+}
 
 function useMedia(query) {
   const [match, setMatch] = useState(() => window.matchMedia(query).matches);
@@ -43,6 +54,13 @@ export default function App() {
   const webgl = useMemo(hasWebGL, []);
 
   const show3D = !(skipped || narrow || !webgl);
+  // False while the boot screen (index.html) is up; then the desk powers on.
+  const [powered, setPowered] = useState(false);
+
+  // The 2D fallback has nothing to wait for.
+  useEffect(() => {
+    if (!show3D) finishBoot({ reduced: reducedMotion, onPowered: () => setPowered(true) });
+  }, [show3D, reducedMotion]);
 
   // Optional lo-fi loop: off by default, loaded on first use, and silent in the 2D fallback.
   const lofi = useRef(null);
@@ -122,7 +140,7 @@ export default function App() {
   }
 
   return (
-    <div className={`app${active ? ' has-panel' : ''}`}>
+    <div className={`app${active ? ' has-panel' : ''}${powered ? '' : ' is-booting'}`}>
       <Canvas
         shadows
         flat
@@ -131,6 +149,7 @@ export default function App() {
         onPointerMissed={close}
         style={{ background: theme.wall, transition: reducedMotion ? 'none' : 'background-color 0.6s' }}
       >
+        <FirstFrames onReady={() => finishBoot({ reduced: reducedMotion, onPowered: () => setPowered(true) })} />
         <CameraRig
           preset={preset}
           kind={active?.camera ? 'section' : 'overview'}
@@ -138,7 +157,7 @@ export default function App() {
           parallax={!active || !active.camera}
           reducedMotion={reducedMotion}
         />
-        <ThemeFade night={night} reduced={reducedMotion}>
+        <ThemeFade night={night} reduced={reducedMotion} powered={powered}>
           <Room
             activeId={activeId}
             item={item}
@@ -152,6 +171,7 @@ export default function App() {
           night={night}
           active={activeId === 'projects'}
           reduced={reducedMotion}
+          powered={powered}
           onActivate={() => select('projects')}
         />
         {sections.map((s) => (
