@@ -1,6 +1,7 @@
 // Section content shared by the preview panel (mode "panel") and the 2D fallback (mode "list"),
 // so both always show the same content in the same order.
 import { useId, useState } from 'react';
+import { mailtoHref } from './mailto.js';
 import { about, projects, experience, playground, resume, skills, sideProjects, posts, contact } from '../data/sections.js';
 
 function LinkOr({ href, label, children }) {
@@ -91,9 +92,11 @@ function Contact() {
       return;
     }
     const data = new FormData(e.currentTarget);
-    const subject = `Message from ${data.get('name')}`;
-    const body = `${data.get('message')}\n\n${data.get('name')} <${data.get('email')}>`;
-    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoHref(contact.email, {
+      name: data.get('name'),
+      email: data.get('email'),
+      message: data.get('message'),
+    });
     setStatus('Your email app should open with the message ready to send.');
   };
   return (

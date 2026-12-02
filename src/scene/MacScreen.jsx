@@ -4,6 +4,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { Html } from '@react-three/drei';
 import { SCREEN } from './Room.jsx';
 import Terminal from './Terminal.jsx';
+import { APPS, DOCK_APPS, TRASH, AppIcon, AppWindowBody } from './MacApps.jsx';
 import { projects, experience, playground, resume, desktopIcons } from '../data/sections.js';
 import { props, desktop, themes } from '../theme.js';
 
@@ -19,10 +20,7 @@ const WINDOW_POS = {
   experience: { left: 110, top: 44, width: 600 },
   playground: { left: 170, top: 84, width: 480 },
   resume: { left: 210, top: 60, width: 480 },
-  terminal: { left: 70, top: 40, width: 640 },
 };
-// Which dock app opens the Terminal (the dark one).
-const TERMINAL_DOCK_INDEX = 6;
 const projectPos = (i) => ({ left: 250 + i * 24, top: 56 + i * 14, width: 560 });
 
 function useClock() {
@@ -102,7 +100,7 @@ function Placeholder({ link, label, children }) {
 
 // Rendered inside <Html>, which has its own React root, so effects here run after the
 // desktop's DOM has updated (e.g. after `inert` is removed).
-function Desktop({ theme, night, active, reduced, powered = true, onActivate }) {
+function Desktop({ theme, night, active, reduced, powered = true, soundOn, onToggleSound, onToggleNight, onActivate }) {
   const region = useRef(null);
   // Opening the section moves focus into the desktop, so keyboard users land on the icons.
   useEffect(() => {
@@ -191,8 +189,15 @@ function Desktop({ theme, night, active, reduced, powered = true, onActivate }) 
     }
     if (id === 'terminal') {
       return (
-        <Win {...common} focusOnOpen={false} title="Terminal" pos={WINDOW_POS.terminal}>
+        <Win {...common} focusOnOpen={false} title="Terminal" pos={APPS.terminal.pos}>
           <Terminal reduced={reduced} focusOnOpen={opened === 'terminal'} onOpen={open} />
+        </Win>
+      );
+    }
+    if (APPS[id]) {
+      return (
+        <Win {...common} title={APPS[id].name} pos={APPS[id].pos}>
+          <AppWindowBody id={id} ctx={{ night, soundOn, reduced, onToggleNight, onToggleSound }} />
         </Win>
       );
     }
@@ -239,6 +244,9 @@ function Desktop({ theme, night, active, reduced, powered = true, onActivate }) 
     '--win-line': theme.winLine,
     '--mac-focus': desktop.focus,
     '--screen-off': props.bezel,
+    '--dock-dot': desktop.dockDot,
+    '--cal-accent': desktop.calendarAccent,
+    '--apps-notes': desktop.apps.notes[0],
     '--term-bg': desktop.terminalBg,
     '--term-text': desktop.terminalText,
     '--term-prompt': desktop.terminalPrompt,
@@ -273,7 +281,7 @@ function Desktop({ theme, night, active, reduced, powered = true, onActivate }) 
           <div className="mac-menubar">
             <span className="mac-menubar-dot" aria-hidden="true" />
             <span className="mac-menubar-items" aria-hidden="true">
-              <b>Finder</b>
+              <b>{APPS[windows[windows.length - 1]]?.name ?? 'Finder'}</b>
               <span>File</span>
               <span>Edit</span>
               <span>View</span>
@@ -301,27 +309,25 @@ function Desktop({ theme, night, active, reduced, powered = true, onActivate }) 
             <Fragment key={id}>{renderWindowBody(id, i + 1)}</Fragment>
           ))}
 
-          <div className="mac-dock">
-            {desktop.dock.map((c, i) =>
-              i === TERMINAL_DOCK_INDEX ? (
-                <button
-                  key={i}
-                  type="button"
-                  className="mac-dock-app mac-dock-terminal"
-                  style={{ background: c }}
-                  aria-label="Open Terminal"
-                  title="Terminal"
-                  onClick={() => open('terminal')}
-                >
-                  <span aria-hidden="true">&gt;_</span>
-                </button>
+          <ul className="mac-dock" aria-label="Dock">
+            {[...DOCK_APPS, null, TRASH].map((app) =>
+              app ? (
+                <li key={app.id}>
+                  <button
+                    type="button"
+                    className={`mac-dock-app${windows.includes(app.id) ? ' is-open' : ''}`}
+                    aria-label={`Open ${app.name}`}
+                    title={app.name}
+                    onClick={() => open(app.id)}
+                  >
+                    <AppIcon id={app.id} />
+                  </button>
+                </li>
               ) : (
-                <span key={i} className="mac-dock-app" style={{ background: c }} aria-hidden="true" />
+                <li key="sep" className="mac-dock-sep" aria-hidden="true" />
               )
             )}
-            <span className="mac-dock-sep" aria-hidden="true" />
-            <span className="mac-dock-app" style={{ background: desktop.dockTrash }} aria-hidden="true" />
-          </div>
+          </ul>
         </div>
       </div>
     </>

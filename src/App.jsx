@@ -172,6 +172,9 @@ export default function App() {
           active={activeId === 'projects'}
           reduced={reducedMotion}
           powered={powered}
+          soundOn={soundOn}
+          onToggleSound={() => setSoundOn((v) => !v)}
+          onToggleNight={() => setNight((n) => !n)}
           onActivate={() => select('projects')}
         />
         {sections.map((s) => (

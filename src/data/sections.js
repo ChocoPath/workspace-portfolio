@@ -68,6 +68,7 @@ export const owner = {
   name: 'Quaye Worsley',
   role: 'DevOps Engineer',
   location: 'Accra, Ghana · Open to remote',
+  timeZone: 'Africa/Accra', // the Mac's Calendar shows the owner's local time
 };
 
 // Search and link previews (vite.config.js builds the <head> tags from this, owner and contact).
@@ -187,6 +188,16 @@ export const terminal = {
   namespace: 'portfolio',
   // Desk stickers on the laptop lid (generic text, no trademarked logos).
   stickers: ['kubectl apply -f', 'YAML', 'it works on my machine', '$ sudo !!', 'CI/CD', '</>', 'ship it', 'on-call'],
+};
+
+// Music app on the Mac. It plays the site's own lo-fi loop (synthesised in the browser).
+// spotifyEmbed: optionally, an embed URL for one of your Spotify playlists, shown with Spotify's
+// official player, e.g. 'https://open.spotify.com/embed/playlist/<id>'. (Spotify: playlist →
+// Share → Embed playlist → copy the src.) Leave null to show only the lo-fi player.
+export const music = {
+  title: 'Desk lo-fi',
+  detail: 'Fmaj7 · Em7 · Dm7 · Cmaj7 · 72 BPM',
+  spotifyEmbed: null,
 };
 
 // Set url to a PDF in public/ (e.g. '/resume.pdf') to make Resume.pdf open the CV.

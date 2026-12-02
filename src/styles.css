@@ -238,12 +238,23 @@ body {
 .mac-project-img { flex: none; width: 190px; height: 136px; border-radius: 11px; }
 
 .mac-dock {
-  position: absolute; left: 50%; bottom: 13px; transform: translateX(-50%); z-index: 100;
-  height: 43px; padding: 0 22px; display: flex; align-items: center; gap: 16px; border-radius: 13px;
-  background: color-mix(in srgb, var(--menu-text) 30%, transparent);
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 100;
+  height: 50px; margin: 0; padding: 0 12px; list-style: none; display: flex; align-items: center; gap: 10px;
+  border-radius: 15px; background: color-mix(in srgb, var(--menu-text) 30%, transparent);
 }
-.mac-dock-app { width: 27px; height: 27px; border-radius: 8px; }
-.mac-dock-sep { width: 2px; height: 27px; background: var(--menu-text); opacity: 0.5; }
+.mac-dock > li { display: flex; }
+.mac-dock-app {
+  position: relative; width: 34px; height: 34px; padding: 0; border: none; border-radius: 8px;
+  background: none; transition: transform 0.15s ease;
+}
+.mac-dock-app:hover { transform: translateY(-4px) scale(1.08); }
+.mac-app-icon { display: block; width: 100%; height: 100%; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.3)); }
+/* Running apps get a dot underneath, like a real dock. */
+.mac-dock-app.is-open::after {
+  content: ''; position: absolute; left: 50%; bottom: -6px; width: 4px; height: 4px; margin-left: -2px;
+  border-radius: 2px; background: var(--dock-dot);
+}
+.mac-dock-sep { width: 2px; height: 30px; background: var(--menu-text); opacity: 0.5; }
 
 /* Power-on after the boot screen (index.html, src/boot.js). The Mac screen lights up after the
    lamp (powerCurves in src/scene/themeFade.jsx), then the hotspot labels appear. */
@@ -256,11 +267,6 @@ body {
 .app.is-booting .hotspot { opacity: 0; transition: none; }
 
 /* Dock Terminal button and the Terminal window (src/scene/Terminal.jsx). */
-.mac-dock-terminal {
-  padding: 0; border: none; display: grid; place-items: center;
-  font: 700 11px/1 ui-monospace, Menlo, monospace; color: var(--term-ok) !important;
-}
-.mac-dock-terminal:hover { transform: translateY(-3px); }
 .mac-win:has(.term) .mac-win-body { background: var(--term-bg); color: var(--term-text); padding: 14px 18px 16px; }
 .term { font: 13px/1.5 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; cursor: text; min-height: 200px; }
 .term-line { margin: 0; font: inherit; white-space: pre; }
@@ -279,11 +285,106 @@ body {
 }
 @keyframes term-blink { 50% { opacity: 0; } }
 
+/* Dock apps' windows (src/scene/MacApps.jsx). */
+.app-h { margin: 0 0 10px; font-size: 16px; font-weight: 700; }
+.app-kicker { margin: 0 0 2px !important; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.app-small { font-size: 13px; }
+.app-center { text-align: center; padding: 18px 0; }
+.mac .app-btn, .mac .app-play {
+  height: 34px; padding: 0 18px; border: none; border-radius: 17px; font-weight: 600;
+  background: var(--mac-focus); color: var(--win-bg);
+}
+.mac input, .mac textarea {
+  font: inherit; font-size: 14px; color: var(--win-text); background: transparent;
+  border: 1px solid var(--win-line); border-radius: 8px; padding: 6px 10px; user-select: text;
+}
+
+.app-address {
+  margin-bottom: 16px; padding: 7px 14px; border-radius: 9px; text-align: center; font-size: 14px;
+  background: color-mix(in srgb, var(--win-text) 8%, transparent);
+}
+.app-tiles { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
+.app-tiles > li { min-width: 0; }
+.app-tile {
+  display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px;
+  color: inherit; text-decoration: none; font-size: 14px;
+}
+.app-tile:hover { background: color-mix(in srgb, var(--win-text) 8%, transparent); }
+.app-tile-badge {
+  flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+  font-weight: 700; color: var(--win-bg); background: var(--mac-focus);
+}
+.app-tile-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.app-mail { display: flex; flex-direction: column; gap: 8px; }
+.app-mail .app-mail-row { display: flex; align-items: center; gap: 8px; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--win-line); }
+.app-mail-row input { flex: 1; min-width: 0; }
+.app-mail textarea { resize: none; }
+.app-mail-to { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-mail .app-small { margin: 0; min-height: 1em; }
+
+.app-player { display: flex; gap: 22px; align-items: center; }
+.app-record {
+  flex: none; width: 130px; height: 130px; border-radius: 50%; display: grid; place-items: center;
+  background: repeating-radial-gradient(circle, var(--term-bg) 0 3px, color-mix(in srgb, var(--term-bg) 80%, var(--win-text)) 3px 4px);
+}
+.app-record.is-spinning { animation: app-spin 3.2s linear infinite; }
+.app-record-label {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--night-a), var(--night-b));
+  box-shadow: inset 0 0 0 19px transparent, 0 0 0 0 transparent;
+}
+.app-track { margin: 0 0 2px; font-size: 20px; }
+.app-player-row { display: flex; align-items: center; gap: 16px; margin: 10px 0; }
+.app-eq { display: flex; align-items: flex-end; gap: 3px; height: 22px; }
+.app-eq i { width: 4px; height: 30%; border-radius: 2px; background: var(--mac-focus); }
+.app-eq.is-playing i { animation: app-eq 0.9s ease-in-out infinite alternate; }
+.app-eq.is-playing i:nth-child(2) { animation-delay: -0.3s; }
+.app-eq.is-playing i:nth-child(3) { animation-delay: -0.6s; }
+.app-eq.is-playing i:nth-child(4) { animation-delay: -0.15s; }
+.app-embed { display: block; width: 100%; margin-top: 14px; border: 0; border-radius: 12px; }
+@keyframes app-spin { to { transform: rotate(360deg); } }
+@keyframes app-eq { from { height: 20%; } to { height: 100%; } }
+
+.app-notes { display: flex; gap: 18px; }
+.app-notes-list { flex: none; width: 170px; margin: 0; padding: 0 14px 0 0; list-style: none; border-right: 1px solid var(--win-line); }
+.app-notes-list button {
+  width: 100%; padding: 7px 10px; border: none; border-radius: 8px; background: none; text-align: left; font-size: 14px;
+}
+.app-notes-list button[aria-pressed='true'] { background: color-mix(in srgb, var(--apps-notes) 45%, transparent); }
+.app-note p { margin: 0 0 6px; font-size: 14px; }
+
+.app-calendar { display: flex; gap: 26px; }
+.app-cal-grid { display: grid; grid-template-columns: repeat(7, 34px); gap: 2px; font-size: 13px; text-align: center; }
+.app-cal-head { color: color-mix(in srgb, var(--win-text) 55%, transparent); font-size: 12px; }
+.app-cal-day { height: 26px; line-height: 26px; border-radius: 13px; }
+.app-cal-day.is-today { background: var(--cal-accent); color: var(--win-bg); font-weight: 700; }
+.app-cal-side { padding-left: 22px; border-left: 1px solid var(--win-line); }
+.app-cal-side p { margin: 0 0 10px; }
+.app-big { font-size: 30px; font-weight: 700; }
+
+.app-settings .app-setting {
+  display: grid; grid-template-columns: 120px auto 1fr; align-items: center; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid var(--win-line); font-size: 15px;
+}
+.app-settings .app-h { margin-top: 14px; }
+.mac .app-switch {
+  position: relative; width: 44px; height: 26px; padding: 0; border: none; border-radius: 13px;
+  background: color-mix(in srgb, var(--win-text) 22%, transparent); transition: background-color 0.2s;
+}
+.mac .app-switch[aria-checked='true'] { background: var(--term-ok); }
+.app-switch-knob {
+  position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 10px;
+  background: var(--win-bg); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); transition: transform 0.2s;
+}
+.app-switch[aria-checked='true'] .app-switch-knob { transform: translateX(18px); }
+
 @media (prefers-reduced-motion: reduce) {
   body, .header, .panel, .hint, .hotspot, .skip-btn, .icon-btn, .panel-close, .chip,
   .contact-form input, .contact-form textarea, .mac-win, .mac-win-bar, .detail, .mac::before { transition: none; }
   .term-caret { animation: none; }
   .mac::after, .hotspot { transition: none; }
+  .mac-dock-app, .app-switch, .app-switch-knob { transition: none; }
 }
 
 .fallback-section h3 { margin: 16px 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
