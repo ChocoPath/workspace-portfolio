@@ -1,27 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import Room from './scene/Room.jsx';
-import CameraRig, { DESIGN } from './scene/CameraRig.jsx';
-import Hotspot from './scene/Hotspot.jsx';
-import MacScreen from './scene/MacScreen.jsx';
-import { ThemeFade } from './scene/themeFade.jsx';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import Header from './ui/Header.jsx';
 import Panel from './ui/Panel.jsx';
 import FallbackList from './ui/FallbackList.jsx';
 import BuiltWith from './ui/BuiltWith.jsx';
-import { sections, overview } from './data/sections.js';
+import { sections } from './data/sections.js';
 import { themes } from './theme.js';
 import { finishBoot } from './boot.js';
 
-// Calls onReady once the scene has drawn a couple of frames (shaders compiled, nothing blank).
-function FirstFrames({ onReady }) {
-  const frames = useRef(0);
-  useFrame(() => {
-    frames.current += 1;
-    if (frames.current === 3) onReady();
-  });
-  return null;
-}
+// The 3D desk (three.js and the whole scene) is its own chunk, fetched only when it's shown.
+const loadDesk = () => import('./scene/Desk.jsx');
+const Desk = lazy(loadDesk);
 
 function useMedia(query) {
   const [match, setMatch] = useState(() => window.matchMedia(query).matches);
@@ -83,13 +71,12 @@ export default function App() {
 
   const theme = night ? themes.night : themes.day;
   const active = sections.find((s) => s.id === activeId) ?? null;
-  const preset = active?.camera ?? overview;
   const panelRef = useRef(null);
 
   // Expose theme tokens to CSS.
   useEffect(() => {
     const root = document.documentElement;
-    for (const k of ['wall', 'text', 'muted', 'line', 'panel', 'accent', 'onAccent']) {
+    for (const k of ['wall', 'text', 'muted', 'line', 'panel', 'accent', 'onAccent', 'hueMix']) {
       root.style.setProperty(`--${k}`, theme[k]);
     }
   }, [theme]);
@@ -142,46 +129,25 @@ export default function App() {
 
   return (
     <div className={`app${active ? ' has-panel' : ''}${powered ? '' : ' is-booting'}`}>
-      <Canvas
-        shadows
-        flat
-        dpr={[1, 2]}
-        camera={{ position: overview.position, fov: DESIGN.fov }}
-        onPointerMissed={close}
-        style={{ background: theme.wall, transition: reducedMotion ? 'none' : 'background-color 0.6s' }}
-      >
-        <FirstFrames onReady={() => finishBoot({ reduced: reducedMotion, onPowered: () => setPowered(true) })} />
-        <CameraRig
-          preset={preset}
-          kind={active?.camera ? 'section' : 'overview'}
-          panelRef={panelRef}
-          parallax={!active || !active.camera}
-          reducedMotion={reducedMotion}
-        />
-        <ThemeFade night={night} reduced={reducedMotion} powered={powered}>
-          <Room
-            activeId={activeId}
-            item={item}
-            reducedMotion={reducedMotion}
-            onOpen={openItem}
-            onToggleNight={() => select('lighting')}
-          />
-        </ThemeFade>
-        <MacScreen
+      {/* The boot screen stays up until the desk has drawn, so no Suspense fallback is needed. */}
+      <Suspense fallback={null}>
+        <Desk
           theme={theme}
           night={night}
-          active={activeId === 'projects'}
-          reduced={reducedMotion}
+          activeId={activeId}
+          item={item}
+          reducedMotion={reducedMotion}
           powered={powered}
           soundOn={soundOn}
+          panelRef={panelRef}
+          onReady={() => finishBoot({ reduced: reducedMotion, onPowered: () => setPowered(true) })}
+          onClose={close}
+          onSelect={select}
+          onOpenItem={openItem}
           onToggleSound={() => setSoundOn((v) => !v)}
           onToggleNight={() => setNight((n) => !n)}
-          onActivate={() => select('projects')}
         />
-        {sections.map((s) => (
-          <Hotspot key={s.id} section={s} active={s.id === activeId} onSelect={select} />
-        ))}
-      </Canvas>
+      </Suspense>
 
       <Header soundOn={soundOn} onToggleSound={() => setSoundOn((v) => !v)} onSkip={() => setSkipped(true)} />
       <Panel ref={panelRef} section={active} item={item} onItem={setItem} onClose={close} />

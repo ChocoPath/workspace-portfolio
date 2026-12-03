@@ -118,4 +118,20 @@ function seo() {
 
 export default defineConfig({
   plugins: [react(), seo()],
+  build: {
+    // The three chunk (~820 kB, ~220 kB gzipped) is expected: it loads only with the 3D desk.
+    chunkSizeWarningLimit: 900,
+    rollupOptions: {
+      output: {
+        // three.js and React Three Fiber change far less often than the scene, so they get their own
+        // file that browsers can keep cached across deploys. Both load only with the 3D desk.
+        manualChunks(id) {
+          // React stays out of the three chunk: the 2D page needs React but not three.js.
+          // Vite's import helpers go with it, or they land in the three chunk and drag it in.
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id) || /preload-helper|commonjsHelpers/.test(id)) return 'react';
+          if (/node_modules\/(three|three-stdlib|@react-three|troika|camera-controls|maath|meshline|stats-gl|zustand|suspend-react|its-fine)\//.test(id)) return 'three';
+        },
+      },
+    },
+  },
 });
