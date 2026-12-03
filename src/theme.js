@@ -6,6 +6,8 @@ export const themes = {
     hills: '#151a36',
     text: '#f4efe6', muted: '#bdb6cc', line: '#3a3452', panel: '#231f36',
     accent: '#ffb86b', onAccent: '#1e1b2e',
+    // How much of a section's hue goes into its icons and badges (the rest is text colour).
+    hueMix: '78%',
     wallpaperA: '#2b3a7a', wallpaperB: '#8a4f9a',
     winBg: '#1f2233', winBar: '#2a2e44', winText: '#e8e6f0', winLine: '#4a4f6a',
     ambient: 3.0, lamp: 20, sun: 0.0, screenGlow: 5,
@@ -16,6 +18,8 @@ export const themes = {
     hills: '#7fb27a',
     text: '#2a2233', muted: '#5a5064', line: '#d8cbb9', panel: '#fffaf3',
     accent: '#b8501f', onAccent: '#ffffff',
+    // Less hue by day so the pale hues (Writing's yellow) still contrast with the light page.
+    hueMix: '40%',
     wallpaperA: '#8fbaf5', wallpaperB: '#f2b8d4',
     winBg: '#ffffff', winBar: '#eceef3', winText: '#2a2233', winLine: '#d3d7e0',
     ambient: 2.6, lamp: 3, sun: 1.2, screenGlow: 0.8,

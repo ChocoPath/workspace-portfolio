@@ -68,7 +68,7 @@ function SectionNav({ current, scrolled }) {
   useKeepVisible(current);
   return (
     <header className={`fb-bar${scrolled ? ' is-scrolled' : ''}`}>
-      <a className="fb-bar-name" href="#top" onClick={scrollToId('top')}>
+      <a className="fb-bar-name" href="#top" onClick={scrollToId('top')} aria-label={`${owner.name}, back to top`}>
         <span className="fb-mono" aria-hidden="true">
           {initials}
         </span>

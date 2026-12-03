@@ -148,14 +148,14 @@ body {
 .fallback-heading { display: flex; align-items: center; gap: 12px; }
 .section-icon {
   flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
-  color: color-mix(in srgb, var(--hue, var(--accent)) 78%, var(--text)); background: color-mix(in srgb, var(--hue, var(--accent)) 16%, var(--panel));
+  color: color-mix(in srgb, var(--hue, var(--accent)) var(--hueMix, 78%), var(--text)); background: color-mix(in srgb, var(--hue, var(--accent)) 16%, var(--panel));
   border: 1px solid color-mix(in srgb, var(--hue, var(--accent)) 40%, var(--line));
   transition: transform 0.3s ease;
 }
 .fallback-section { border-top: 3px solid color-mix(in srgb, var(--hue, var(--accent)) 55%, var(--line)); }
 .fallback-section:hover .section-icon { transform: rotate(-8deg) scale(1.06); }
 .content-subhead, .content-title, .content-meta { display: flex; align-items: center; gap: 8px; }
-.content-subhead .icon, .content-title .icon { color: color-mix(in srgb, var(--hue, var(--accent)) 78%, var(--text)); }
+.content-subhead .icon, .content-title .icon { color: color-mix(in srgb, var(--hue, var(--accent)) var(--hueMix, 78%), var(--text)); }
 .content-meta .icon { color: var(--muted); opacity: 0.8; }
 .content-link { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 .content-link:hover { text-decoration: underline; }
@@ -508,7 +508,7 @@ html:has(.fallback-page) { scroll-padding-top: 116px; }
   font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap;
   border: 1px solid var(--line); transition: color 0.2s, background-color 0.2s, border-color 0.2s;
 }
-.fb-nav-link .icon { color: color-mix(in srgb, var(--hue) 78%, var(--text)); }
+.fb-nav-link .icon { color: color-mix(in srgb, var(--hue) var(--hueMix, 78%), var(--text)); }
 .fb-nav-link:hover { color: var(--text); }
 .fb-nav-link[aria-current='true'] {
   color: var(--text); border-color: color-mix(in srgb, var(--hue) 60%, var(--line));
@@ -582,7 +582,7 @@ html:has(.fallback-page) { scroll-padding-top: 116px; }
 .fallback-section .card-grid h3 { margin: 0 0 2px; font-size: 16px; }
 .fallback-section .card-grid p:last-child { margin-bottom: 0; }
 .kind-badge.kind-badge { display: inline-block; margin: 0 0 8px; padding: 2px 8px; border-radius: 8px; font-size: 11px; font-weight: 700;
-  letter-spacing: 0.06em; text-transform: uppercase; color: color-mix(in srgb, var(--hue, var(--accent)) 78%, var(--text));
+  letter-spacing: 0.06em; text-transform: uppercase; color: color-mix(in srgb, var(--hue, var(--accent)) var(--hueMix, 78%), var(--text));
   background: color-mix(in srgb, var(--hue, var(--accent)) 14%, transparent); }
 
 /* Experience timeline */
