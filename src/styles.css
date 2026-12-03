@@ -129,7 +129,7 @@ body {
 }
 .built-with:hover { color: var(--text); border-color: var(--accent); }
 .built-with:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.built-with-spark { color: var(--accent); }
+.built-with-logo { display: block; width: 14px; height: 14px; }
 .built-with.is-inline { position: static; transform: none; }
 .app.is-booting .built-with { opacity: 0; }
 .fallback-footer { width: 100%; display: flex; justify-content: center; padding-top: 8px; }

@@ -81,7 +81,8 @@ export const site = {
   imageAlt: "Quaye Worsley's portfolio: an illustrated desk with a Mac, bookshelf and corkboard",
   locale: 'en_GB',
   // Small credit in the corner of the 3D view and at the foot of the 2D page.
-  credit: { label: 'Built with Claude', url: 'https://claude.com/claude-code' },
+  // logo: Anthropic's Claude mark, unaltered, from claude.com (public/claude-mark.svg).
+  credit: { label: 'Built with Claude', url: 'https://claude.com/claude-code', logo: '/claude-mark.svg' },
 };
 
 // Content for the Mac desktop (projects section). Shown on the 3D screen and in the 2D fallback.
