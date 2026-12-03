@@ -189,6 +189,7 @@ function ProjectsList() {
         ))}
       </ul>
       <h3>Resume</h3>
+      {resume.url && <p>{resume.summary}</p>}
       <LinkOr href={resume.url} label="Open Resume.pdf">
         {resume.summary}
       </LinkOr>

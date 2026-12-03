@@ -204,6 +204,7 @@ function Desktop({ theme, night, active, reduced, powered = true, soundOn, onTog
     if (id === 'resume') {
       return (
         <Win {...common} title="Resume.pdf" pos={WINDOW_POS.resume}>
+          {resume.url && <p>{resume.summary}</p>}
           <Placeholder link={resume.url} label="Open Resume.pdf">
             {resume.summary}
           </Placeholder>

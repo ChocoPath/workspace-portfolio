@@ -201,9 +201,11 @@ export const music = {
 };
 
 // Set url to a PDF in public/ (e.g. '/resume.pdf') to make Resume.pdf open the CV.
+// public/resume.pdf is the owner's résumé with the References section removed (referees'
+// contact details stay private).
 export const resume = {
-  url: null,
-  summary: 'Résumé available on request: get in touch through Contact.',
+  url: '/resume.pdf',
+  summary: 'Five pages: experience, projects, education, awards, volunteering and talks. References on request.',
 };
 
 // Desktop icons, top-right of the screen, in the mockup's order.
