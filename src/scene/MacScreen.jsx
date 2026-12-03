@@ -210,7 +210,7 @@ function Desktop({ theme, night, active, reduced, powered = true, soundOn, onTog
               <p className="mac-muted">{resume.details}</p>
             </>
           )}
-          <Placeholder link={resume.url} label="Open résumé">
+          <Placeholder link={resume.url} label="Open resume">
             {resume.summary}
           </Placeholder>
           {resume.downloadUrl && (

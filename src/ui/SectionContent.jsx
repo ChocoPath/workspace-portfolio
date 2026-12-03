@@ -145,7 +145,7 @@ function AboutIntro() {
   );
 }
 
-// The résumé as a document card with View and Download (2D list).
+// The resume as a document card with View and Download (2D list).
 export function ResumeCard({ headingLevel = 'h4' }) {
   const Heading = headingLevel;
   if (!resume.url) return <p className="placeholder">{resume.summary}</p>;
@@ -157,13 +157,13 @@ export function ResumeCard({ headingLevel = 'h4' }) {
         <path d="M9 22h22M9 29h22M9 36h15" className="resume-card-lines" />
       </svg>
       <div className="resume-card-text">
-        <Heading className="resume-card-title">Résumé</Heading>
+        <Heading className="resume-card-title">Resume</Heading>
         <p className="resume-card-meta">{resume.details}</p>
         <p className="resume-card-summary">{resume.summary}</p>
       </div>
       <div className="resume-card-actions">
         <a className="skip-btn resume-card-btn" href={resume.url} target="_blank" rel="noreferrer">
-          View résumé
+          View resume
         </a>
         {resume.downloadUrl && (
           <a className="resume-card-btn is-secondary" href={resume.downloadUrl} rel="noreferrer">

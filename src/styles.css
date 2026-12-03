@@ -144,7 +144,7 @@ body {
 .fallback-section p { margin: 0 0 8px; line-height: 1.55; color: var(--muted); }
 .placeholder { font-style: italic; }
 
-/* Résumé card (2D list): src/ui/SectionContent.jsx ResumeCard. */
+/* Resume card (2D list): src/ui/SectionContent.jsx ResumeCard. */
 .fallback-resume { width: 100%; }
 .content-items + .resume-card { margin-top: 20px; }
 .resume-card {

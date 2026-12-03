@@ -18,7 +18,7 @@ export default function FallbackList({ onBack, canGoBack }) {
           </button>
         )}
         {/* Up front for recruiters; the same card also closes the Projects section, as on the Mac. */}
-        <section className="fallback-resume" aria-label="Résumé">
+        <section className="fallback-resume" aria-label="Resume">
           <ResumeCard headingLevel="h2" />
         </section>
         {content.map((s) => (

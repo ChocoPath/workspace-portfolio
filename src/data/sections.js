@@ -202,7 +202,7 @@ export const music = {
   spotifyEmbed: null,
 };
 
-// The owner's live Google Doc (view-only link), so résumé edits show up on the site at once.
+// The owner's live Google Doc (view-only link), so resume edits show up on the site at once.
 // downloadUrl is Google's PDF export of the same Doc. Keep the Doc free of anything that
 // shouldn't be public: no References section (referees' contact details).
 const RESUME_DOC = 'https://docs.google.com/document/d/1IR5p3_kxWbBVGCIpbQ-pkVvMpJGbNw4ndSzcHFWAuTA';
