@@ -26,7 +26,7 @@ body {
 }
 
 /* Overlay UI sits above the 3D-anchored HTML (hotspots, Mac screen). */
-.header, .panel, .hint { z-index: 30; }
+.header, .panel, .hint, .built-with { z-index: 30; }
 
 .header {
   position: absolute; top: 0; left: 0; right: 0; height: 72px; padding: 0 40px;
@@ -120,6 +120,21 @@ body {
   background: var(--panel); border: 1px solid var(--line); white-space: nowrap;
 }
 
+/* "Built with Claude" credit: bottom-right of the 3D view, at the foot of the 2D page. */
+.built-with {
+  position: absolute; right: 40px; bottom: 28px; display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 500; color: var(--muted); text-decoration: none; padding: 6px 12px;
+  border-radius: 14px; background: var(--panel); border: 1px solid var(--line);
+  transition: background-color 0.6s, color 0.6s, border-color 0.6s;
+}
+.built-with:hover { color: var(--text); border-color: var(--accent); }
+.built-with:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.built-with-spark { color: var(--accent); }
+.built-with.is-inline { position: static; transform: none; }
+.app.is-booting .built-with { opacity: 0; }
+.fallback-footer { width: 100%; display: flex; justify-content: center; padding-top: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
 .fallback { min-height: 100%; padding: 64px 24px; }
 .fallback-inner { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .fallback-title { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; }
@@ -172,6 +187,7 @@ body {
   .hint-touch { display: inline; }
 }
 @media (max-width: 860px) {
+  .built-with { right: 20px; }
   .header { padding: 0 20px; }
   .header-actions { gap: 8px; }
   .panel { left: 20px; }
@@ -179,12 +195,17 @@ body {
 /* Short landscape screens: the panel uses the full height and the hint makes way for it. */
 @media (max-height: 560px) {
   .panel { bottom: 16px; max-height: calc(100% - 72px - 32px); }
-  .app.has-panel .hint { display: none; }
+  .app.has-panel .hint, .app.has-panel .built-with { display: none; }
 }
 /* Portrait: the panel becomes a bottom sheet and the scene is framed above it. */
 @media (orientation: portrait) {
   .panel { left: 16px; right: 16px; bottom: 16px; width: auto; max-height: 48%; }
-  .app.has-panel .hint { display: none; }
+  .app.has-panel .hint, .app.has-panel .built-with { display: none; }
+}
+/* Narrow screens: the credit sits centred under the hint instead of beside it. */
+@media (max-width: 800px) {
+  .hint { bottom: 52px; }
+  .built-with { right: auto; left: 50%; bottom: 14px; transform: translateX(-50%); }
 }
 @media (max-width: 520px) {
   .fallback { padding: 40px 16px; }
@@ -421,7 +442,7 @@ body {
   .contact-form input, .contact-form textarea, .mac-win, .mac-win-bar, .detail, .mac::before { transition: none; }
   .term-caret { animation: none; }
   .mac::after, .hotspot { transition: none; }
-  .mac-dock-app, .app-switch, .app-switch-knob { transition: none; }
+  .mac-dock-app, .app-switch, .app-switch-knob, .built-with { transition: none; }
 }
 
 .fallback-section h3 { margin: 16px 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; }

@@ -8,6 +8,7 @@ import { ThemeFade } from './scene/themeFade.jsx';
 import Header from './ui/Header.jsx';
 import Panel from './ui/Panel.jsx';
 import FallbackList from './ui/FallbackList.jsx';
+import BuiltWith from './ui/BuiltWith.jsx';
 import { sections, overview } from './data/sections.js';
 import { themes } from './theme.js';
 import { finishBoot } from './boot.js';
@@ -189,6 +190,7 @@ export default function App() {
         <span className="hint-pointer">Click a glowing object to explore · Move your mouse to look around</span>
         <span className="hint-touch">Tap a glowing object to explore</span>
       </div>
+      <BuiltWith />
     </div>
   );
 }

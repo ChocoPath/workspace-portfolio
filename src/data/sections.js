@@ -80,6 +80,8 @@ export const site = {
   image: 'og-image.png', // 1200 x 630, in public/ (regenerate with npm run share-assets)
   imageAlt: "Quaye Worsley's portfolio: an illustrated desk with a Mac, bookshelf and corkboard",
   locale: 'en_GB',
+  // Small credit in the corner of the 3D view and at the foot of the 2D page.
+  credit: { label: 'Built with Claude', url: 'https://claude.com/claude-code' },
 };
 
 // Content for the Mac desktop (projects section). Shown on the 3D screen and in the 2D fallback.

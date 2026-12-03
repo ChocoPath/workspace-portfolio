@@ -1,5 +1,6 @@
 import { owner, sections } from '../data/sections.js';
 import SectionContent, { ResumeCard } from './SectionContent.jsx';
+import BuiltWith from './BuiltWith.jsx';
 
 // The accessible 2D version of the portfolio. Keep in sync with the 3D sections.
 export default function FallbackList({ onBack, canGoBack }) {
@@ -27,6 +28,9 @@ export default function FallbackList({ onBack, canGoBack }) {
             <SectionContent id={s.id} mode="list" />
           </section>
         ))}
+        <footer className="fallback-footer">
+          <BuiltWith className="is-inline" />
+        </footer>
       </div>
     </main>
   );
