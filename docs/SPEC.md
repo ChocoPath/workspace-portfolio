@@ -29,7 +29,7 @@ A cozy desk scene seen from the front, slightly above desk height. Night mode is
 - Open window titled "Projects" with 3 project thumbnails
 - Desktop icons: `Projects`, `Case studies`, `Resume.pdf`, `Playground`
 - Dock with ~8 generic app icons
-- Wallpaper gradient: night `#2b3a7a → #8a4f9a`; day `#8fbaf5 → #f2b8d4`
+- Wallpaper: sky gradient night `#2b3a7a → #8a4f9a`, day `#8fbaf5 → #f2b8d4`, with layered hills; a crescent moon and stars at night, a sun and clouds by day (`scene/Wallpaper.jsx`)
 
 ## 2. Sections (hotspots)
 Hotspots are pill buttons anchored to objects: a dot with a soft ring, then a label.

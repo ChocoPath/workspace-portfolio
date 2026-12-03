@@ -246,6 +246,10 @@ body {
   background: linear-gradient(to bottom right, var(--day-a), var(--day-b));
 }
 .mac.is-day::before { opacity: 1; }
+.mac-wallpaper { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mac-wallpaper-night, .mac-wallpaper-day { transition: opacity 0.6s; }
+.mac-wallpaper-day, .mac.is-day .mac-wallpaper-night { opacity: 0; }
+.mac.is-day .mac-wallpaper-day { opacity: 1; }
 .mac.is-active { cursor: default; }
 .mac-inner { position: absolute; inset: 0; }
 .mac button { font: inherit; color: inherit; cursor: pointer; }
@@ -271,7 +275,9 @@ body {
 }
 .mac-icon.is-selected { background: color-mix(in srgb, var(--menu-text) 22%, transparent); }
 .mac-icon-img { height: 62px; width: auto; }
-.mac-icon-label { font-size: 15px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+.mac-icon-label { font-size: 15px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); border-radius: 5px; padding: 0 6px; transition: background-color 0.6s; }
+/* The day wallpaper is pale: a tinted pill keeps the white labels readable. */
+.mac.is-day .mac-icon-label { background: rgba(40, 30, 70, 0.38); }
 
 .mac-win {
   position: absolute; border-radius: 13px; overflow: hidden;

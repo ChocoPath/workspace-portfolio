@@ -4,6 +4,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { Html } from '@react-three/drei';
 import { SCREEN } from './Room.jsx';
 import Terminal from './Terminal.jsx';
+import Wallpaper from './Wallpaper.jsx';
 import { APPS, DOCK_APPS, TRASH, AppIcon, AppWindowBody } from './MacApps.jsx';
 import { projects, experience, playground, resume, desktopIcons } from '../data/sections.js';
 import { props, desktop, themes } from '../theme.js';
@@ -284,6 +285,7 @@ function Desktop({ theme, night, active, reduced, powered = true, soundOn, onTog
         onContextMenu={(e) => e.stopPropagation()}
         onFocusCapture={unscroll}
       >
+        <Wallpaper />
         <div
           ref={region}
           className="mac-inner"

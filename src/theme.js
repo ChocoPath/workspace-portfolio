@@ -9,6 +9,8 @@ export const themes = {
     // How much of a section's hue goes into its icons and badges (the rest is text colour).
     hueMix: '78%',
     wallpaperA: '#2b3a7a', wallpaperB: '#8a4f9a',
+    // Mac wallpaper landscape: hills far to near, the moon, and the stars.
+    wallpaperHills: ['#5a4a9e', '#3b3279', '#241f52'], wallpaperOrb: '#f3eed8', wallpaperDetail: '#ffffff',
     winBg: '#1f2233', winBar: '#2a2e44', winText: '#e8e6f0', winLine: '#4a4f6a',
     ambient: 3.0, lamp: 20, sun: 0.0, screenGlow: 5,
   },
@@ -21,6 +23,8 @@ export const themes = {
     // Less hue by day so the pale hues (Writing's yellow) still contrast with the light page.
     hueMix: '40%',
     wallpaperA: '#8fbaf5', wallpaperB: '#f2b8d4',
+    // Mac wallpaper landscape: hills far to near, the sun, and the clouds.
+    wallpaperHills: ['#f3c6dc', '#d79bc4', '#9b7ccc'], wallpaperOrb: '#fff0b3', wallpaperDetail: '#ffffff',
     winBg: '#ffffff', winBar: '#eceef3', winText: '#2a2233', winLine: '#d3d7e0',
     ambient: 2.6, lamp: 3, sun: 1.2, screenGlow: 0.8,
   },
