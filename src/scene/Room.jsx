@@ -10,6 +10,7 @@ import { props, themes } from '../theme.js';
 import { skills, sideProjects } from '../data/sections.js';
 import { useThemeColor, useThemeMix, useThemeNumber, usePower, powerCurves } from './themeFade.jsx';
 import Sky from './Sky.jsx';
+import { castsShadow } from './shadows.js';
 import { Keyboard, Mouse } from './Peripherals.jsx';
 import { Laptop, PiCluster } from './DevOpsDesk.jsx';
 
@@ -17,10 +18,10 @@ import { Laptop, PiCluster } from './DevOpsDesk.jsx';
 export const SCREEN = { position: [0, 3.01, -1.825], width: 3.4, height: 1.31 };
 
 // `color` is a fixed colour; `token` is a theme token (e.g. 'desk') that fades with day/night.
-function Box({ args, color, token, emissive, emissiveIntensity = 0, ...rest }) {
+function Box({ args, color, token, emissive, emissiveIntensity = 0, castShadow = castsShadow(args), ...rest }) {
   const material = useThemeColor(token);
   return (
-    <mesh castShadow receiveShadow {...rest}>
+    <mesh castShadow={castShadow} receiveShadow {...rest}>
       <boxGeometry args={args} />
       <meshStandardMaterial
         ref={material}
@@ -319,8 +320,22 @@ function Mac({ reduced }) {
   );
 }
 
-function Lamp() {
+// The lamp's shadows are a cube map: six extra passes over every caster. The lamp never moves and the
+// things near it move slowly (plant sway), so redraw them at 15 fps, or every frame while a nearby
+// object animates (a book being pulled out, the sketchbook opening).
+const LAMP_SHADOW_EVERY = 4;
+function Lamp({ busy }) {
   const light = useRef(null);
+  const frame = useRef(0);
+  useEffect(() => {
+    if (light.current) light.current.shadow.autoUpdate = false;
+  }, []);
+  useFrame(() => {
+    const shadow = light.current?.shadow;
+    if (!shadow) return;
+    frame.current = (frame.current + 1) % LAMP_SHADOW_EVERY;
+    if (busy || frame.current === 0) shadow.needsUpdate = true;
+  });
   const bulbMat = useRef(null);
   const power = usePower();
   const bulbOff = useMemo(() => new THREE.Color(props.shade), []);
@@ -514,7 +529,7 @@ export default function Room({ activeId, item, reducedMotion, onOpen, onToggleNi
       <Window onToggle={onToggleNight} reduced={reducedMotion} />
       <Desk />
       <Mac reduced={reducedMotion} />
-      <Lamp />
+      <Lamp busy={activeId === 'about' || activeId === 'writing'} />
       <Laptop position={[-3.05, 1.56, -1.75]} rotation={[0, 0.25, 0]} />
       <PiCluster position={[2.86, 1.56, -1.3]} rotation={[0, -0.35, 0]} reduced={reducedMotion} />
       <DeskItems activeId={activeId} reduced={reducedMotion} onOpen={onOpen} />

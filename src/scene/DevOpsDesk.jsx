@@ -6,10 +6,11 @@ import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { props } from '../theme.js';
 import { terminal } from '../data/sections.js';
+import { castsShadow } from './shadows.js';
 
 function Part({ args, color, ...rest }) {
   return (
-    <mesh castShadow receiveShadow {...rest}>
+    <mesh castShadow={castsShadow(args)} receiveShadow {...rest}>
       <boxGeometry args={args} />
       <meshStandardMaterial color={color} />
     </mesh>
