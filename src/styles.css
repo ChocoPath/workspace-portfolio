@@ -274,9 +274,9 @@ body {
 .term-prompt { color: var(--term-prompt); margin-right: 8px; }
 .term-ok { color: var(--term-ok); }
 .term-input-row { display: flex; align-items: baseline; }
-.term-input {
-  flex: 1; min-width: 0; padding: 0; border: none; outline: none; background: transparent;
-  font: inherit; color: var(--term-text); caret-color: var(--term-ok);
+.mac .term-input {
+  flex: 1; min-width: 0; padding: 0; border: none; border-radius: 0; outline: none; background: transparent;
+  font: inherit; color: var(--term-text); caret-color: var(--term-ok); user-select: text;
 }
 .mac .term-input:focus-visible { outline: none; }
 .term-caret {
@@ -294,7 +294,8 @@ body {
   height: 34px; padding: 0 18px; border: none; border-radius: 17px; font-weight: 600;
   background: var(--mac-focus); color: var(--win-bg);
 }
-.mac input, .mac textarea {
+/* Mail's fields only: the Terminal has its own input style below. */
+.mac .app-mail input, .mac .app-mail textarea {
   font: inherit; font-size: 14px; color: var(--win-text); background: transparent;
   border: 1px solid var(--win-line); border-radius: 8px; padding: 6px 10px; user-select: text;
 }
