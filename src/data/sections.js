@@ -141,7 +141,7 @@ export const experience = [
       'Architect and maintain Terraform infrastructure as code for provisioning and lifecycle management across multi-cloud environments.',
       'Lead the PCI-DSS certification process with security and cross-functional teams: controls, audits and remediation.',
       'Cut cloud costs by removing waste, adding auto-scaling policies and right-sizing instances.',
-      'Build monitoring and logging dashboards with DataDog, Loki and Grafana for real-time visibility and alerting.',
+      'Build monitoring and logging dashboards with Datadog, Loki and Grafana for real-time visibility and alerting.',
       'Deployed an organisation-wide VPN with split tunnelling, improving remote-work performance and network security.',
     ],
   },
@@ -282,7 +282,7 @@ export const skills = [
   {
     id: 'observability',
     name: 'Observability',
-    experience: 'DataDog · Grafana · Loki · Prometheus · Fluent Bit · Splunk',
+    experience: 'Datadog · Grafana · Loki · Prometheus · Fluent Bit · Splunk',
     summary: 'Design monitoring and logging dashboards for real-time visibility, proactive incident management and alerting.',
     links: [{ label: 'Log Monitoring Stack', url: 'https://github.com/ChocoPath/log-monitoring-stack' }],
   },
