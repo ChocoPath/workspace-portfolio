@@ -21,6 +21,10 @@ before changing the scene or the UI.**
 - `npm run build`: production build (must pass before a task is done)
 - `npm run share-assets`: regenerate the PNG icons and link-preview image in `public/` (needs `npm run dev` running and Chrome)
 
+## Deploy
+- GitHub repo: `ChocoPath/workspace-portfolio`. Vercel project `portfolio` deploys every push to `main` to https://quayeworsley.vercel.app (other branches get preview URLs).
+- Build settings live in `vercel.json` (Vite, output `dist`); `.vercelignore` keeps local env files out of CLI uploads.
+
 ## Project layout
 ```
 src/
