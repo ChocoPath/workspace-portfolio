@@ -138,7 +138,6 @@ body {
 .fallback { min-height: 100%; padding: 64px 24px; }
 .fallback-inner { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .fallback-title { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; }
-.fallback-sub { margin: 0; color: var(--muted); }
 .fallback-section { width: 100%; padding: 24px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
 .fallback-section h2 { margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; }
 .fallback-section p { margin: 0 0 8px; line-height: 1.55; color: var(--muted); }
@@ -146,20 +145,17 @@ body {
 
 /* Icons (src/ui/Icon.jsx). Section tiles take their colour from sectionHues in theme.js. */
 .icon { flex: none; }
-.fallback-sub { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-.fallback-sub-item { display: inline-flex; align-items: center; gap: 6px; }
-.fallback-sub-item .icon { color: var(--accent); }
 .fallback-heading { display: flex; align-items: center; gap: 12px; }
 .section-icon {
   flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
-  color: var(--hue, var(--accent)); background: color-mix(in srgb, var(--hue, var(--accent)) 16%, var(--panel));
+  color: color-mix(in srgb, var(--hue, var(--accent)) 78%, var(--text)); background: color-mix(in srgb, var(--hue, var(--accent)) 16%, var(--panel));
   border: 1px solid color-mix(in srgb, var(--hue, var(--accent)) 40%, var(--line));
   transition: transform 0.3s ease;
 }
 .fallback-section { border-top: 3px solid color-mix(in srgb, var(--hue, var(--accent)) 55%, var(--line)); }
 .fallback-section:hover .section-icon { transform: rotate(-8deg) scale(1.06); }
 .content-subhead, .content-title, .content-meta { display: flex; align-items: center; gap: 8px; }
-.content-subhead .icon, .content-title .icon { color: var(--hue, var(--accent)); }
+.content-subhead .icon, .content-title .icon { color: color-mix(in srgb, var(--hue, var(--accent)) 78%, var(--text)); }
 .content-meta .icon { color: var(--muted); opacity: 0.8; }
 .content-link { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 .content-link:hover { text-decoration: underline; }
@@ -478,3 +474,162 @@ body {
 .fallback-section h4 { margin: 0 0 4px; font-size: 16px; }
 .fallback-section a { color: var(--accent); font-weight: 600; }
 .content-items h3 { margin-top: 0; }
+
+/* ------------------------------------------------------------------------------------------
+   2D page (src/ui/FallbackList.jsx): the whole site on phones, and "Skip 3D" elsewhere.
+   ------------------------------------------------------------------------------------------ */
+html:has(.fallback-page) { scroll-padding-top: 116px; }
+.fallback-page { min-height: 100%; }
+.fallback { padding: 28px 24px 64px; }
+.fallback-inner { gap: 18px; }
+
+/* Sticky menu: name on the left, sections as a sideways-scrolling row of pills. */
+.fb-bar {
+  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px;
+  padding: 10px max(16px, calc((100% - 720px) / 2)); border-bottom: 1px solid transparent;
+  background: color-mix(in srgb, var(--wall) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.fb-bar.is-scrolled { border-bottom-color: var(--line); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); }
+.fb-bar-name { flex: none; display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
+.fb-bar-text { font: 700 15px 'Space Grotesk', sans-serif; white-space: nowrap; }
+.fb-mono, .fb-avatar {
+  display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--onAccent);
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 45%, var(--avatar-end)));
+}
+.fb-mono { width: 32px; height: 32px; border-radius: 10px; font-size: 13px; }
+.fb-nav-wrap { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 24px), transparent); }
+.fb-nav-wrap::-webkit-scrollbar { display: none; }
+.fb-nav { display: flex; gap: 6px; margin: 0; padding: 2px 12px; list-style: none; width: max-content; }
+.fb-nav-link {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 17px;
+  font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--line); transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+.fb-nav-link .icon { color: color-mix(in srgb, var(--hue) 78%, var(--text)); }
+.fb-nav-link:hover { color: var(--text); }
+.fb-nav-link[aria-current='true'] {
+  color: var(--text); border-color: color-mix(in srgb, var(--hue) 60%, var(--line));
+  background: color-mix(in srgb, var(--hue) 18%, var(--panel));
+}
+.fb-nav-link:focus-visible, .fb-bar-name:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
+
+/* Hero: initials, name, status, quick actions and three numbers from the resume. */
+.fb-hero {
+  position: relative; width: 100%; padding: 26px 24px 22px; border-radius: 20px; overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, var(--glow) 14%, transparent), transparent 60%),
+    var(--panel);
+  border: 1px solid var(--line); animation: rise-in 0.5s ease both;
+}
+.fb-hero-top { display: flex; align-items: center; gap: 16px; }
+.fb-avatar { flex: none; width: 68px; height: 68px; border-radius: 20px; font-size: 26px;
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 35%, transparent); }
+.fb-hero-name { min-width: 0; }
+.fb-hero .fallback-title { font-size: 34px; line-height: 1.05; letter-spacing: -0.01em; }
+.fb-role { margin: 6px 0 0; font-size: 16px; font-weight: 600; color: var(--accent); }
+.fb-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+.fb-meta-item { display: inline-flex; align-items: center; gap: 6px; }
+.fb-meta-item .icon { color: var(--accent); }
+.fb-status {
+  display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px 4px 9px; border-radius: 13px; font-size: 13px; font-weight: 600;
+  color: var(--text); background: color-mix(in srgb, var(--status) 16%, transparent); border: 1px solid color-mix(in srgb, var(--status) 40%, transparent);
+}
+.fb-status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--status); box-shadow: 0 0 0 0 var(--status); animation: fb-pulse 2.4s ease-out infinite; }
+@keyframes fb-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--status) 60%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+.fb-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.fb-action-main { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; flex: 1 1 auto; justify-content: center; max-width: 220px; }
+.fb-hero a.fb-action-main { color: var(--onAccent); }
+.fb-icon-btn {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 22px; color: var(--text);
+  border: 1px solid var(--line); background: color-mix(in srgb, var(--wall) 50%, transparent);
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+.fb-icon-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.fb-icon-btn:focus-visible, .fb-action-main:focus-visible, .fb-desk-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fb-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+.fb-stats li { padding: 12px 12px 11px; border-radius: 14px; background: color-mix(in srgb, var(--wall) 55%, transparent); border: 1px solid var(--line); }
+.fb-stats strong { display: block; font: 700 22px/1.1 'Space Grotesk', sans-serif; color: var(--text); }
+.fb-stats span { display: block; margin-top: 4px; font-size: 12px; line-height: 1.35; color: var(--muted); }
+.fb-desk-note, .fb-desk-link {
+  display: inline-flex; align-items: center; gap: 8px; margin: 18px 0 0; font-size: 13px; color: var(--muted);
+}
+.fb-desk-note .icon, .fb-desk-link .icon { color: var(--accent); }
+.fb-desk-link { padding: 0; border: 0; background: none; font: 600 13px Inter, sans-serif; cursor: pointer; color: var(--text); }
+.fb-desk-link:hover { color: var(--accent); }
+
+/* Sections */
+.fallback-section { padding: 24px; border-radius: 20px; }
+.fallback-section h2 { font-size: 24px; margin-bottom: 4px; }
+.fallback-section p.fallback-intro { margin: 0 0 18px; font-size: 14px; }
+
+/* Tags ("Grafana · Loki" → pills) */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; padding: 0; list-style: none; }
+.tags li {
+  padding: 3px 9px; border-radius: 10px; font-size: 12px; font-weight: 500; color: var(--text);
+  background: color-mix(in srgb, var(--hue, var(--accent)) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--hue, var(--accent)) 30%, transparent);
+}
+
+/* Card grids: skills and side projects. */
+.fallback-section .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.fallback-section .card-grid > li { padding: 16px; border: 1px solid var(--line); border-radius: 14px;
+  background: color-mix(in srgb, var(--wall) 45%, transparent); }
+.fallback-section .card-grid > li + li { padding-top: 16px; border-top: 1px solid var(--line); }
+.fallback-section .card-grid h3 { margin: 0 0 2px; font-size: 16px; }
+.fallback-section .card-grid p:last-child { margin-bottom: 0; }
+.kind-badge.kind-badge { display: inline-block; margin: 0 0 8px; padding: 2px 8px; border-radius: 8px; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: color-mix(in srgb, var(--hue, var(--accent)) 78%, var(--text));
+  background: color-mix(in srgb, var(--hue, var(--accent)) 14%, transparent); }
+
+/* Experience timeline */
+.fallback-section .timeline { position: relative; gap: 18px; padding-left: 22px; }
+.fallback-section .timeline::before { content: ''; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; border-radius: 1px;
+  background: linear-gradient(to bottom, var(--hue, var(--accent)), color-mix(in srgb, var(--hue, var(--accent)) 10%, transparent)); }
+.fallback-section .timeline > li { position: relative; }
+.fallback-section .timeline > li + li { padding-top: 0; border-top: 0; }
+.fallback-section .timeline > li::before { content: ''; position: absolute; left: -22px; top: 5px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--panel); border: 2px solid var(--hue, var(--accent)); }
+.fallback-section .timeline > li:first-child::before { background: var(--hue, var(--accent)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--hue, var(--accent)) 25%, transparent); }
+
+/* Back to top */
+.fb-top {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 20; display: grid; place-items: center;
+  width: 46px; height: 46px; border-radius: 23px; color: var(--onAccent); background: var(--accent);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3); opacity: 0; transform: translateY(12px) scale(0.9); pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+.fb-top.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.fb-top:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+@media (max-width: 520px) {
+  html:has(.fallback-page) { scroll-padding-top: 64px; }
+  .fallback { padding: 16px 14px 56px; }
+  .fallback-inner { gap: 14px; }
+  .fb-bar { padding: 8px 0 8px 14px; gap: 6px; }
+  .fb-bar-text { display: none; }
+  .fb-hero { padding: 22px 18px 18px; border-radius: 18px; }
+  .fb-avatar { width: 58px; height: 58px; border-radius: 17px; font-size: 22px; }
+  .fb-hero .fallback-title { font-size: 28px; }
+  .fb-role { font-size: 15px; }
+  .fb-action-main { max-width: none; flex-basis: 100%; }
+  .fb-actions { justify-content: flex-start; }
+  .fb-stats { gap: 8px; }
+  .fb-stats li { padding: 10px 9px; }
+  .fb-stats strong { font-size: 19px; }
+  .fb-stats span { font-size: 11px; }
+  .fallback-section { padding: 18px 16px; border-radius: 18px; }
+  .fallback-section h2 { font-size: 21px; }
+  .section-icon { width: 36px; height: 36px; border-radius: 11px; }
+  .fallback-section .card-grid { grid-template-columns: 1fr; gap: 10px; }
+  .fallback-section .card-grid > li { padding: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-hero, .fb-status-dot { animation: none; }
+  .fb-bar, .fb-nav-link, .fb-icon-btn, .fb-top { transition: none; }
+  .fb-icon-btn:hover { transform: none; }
+}

@@ -17,6 +17,18 @@ function LinkOr({ href, label, icon = 'external', children }) {
   );
 }
 
+// "Grafana · Loki · Prometheus" as a row of tags.
+function Tags({ text, label = 'Tools' }) {
+  if (!text) return null;
+  return (
+    <ul className="tags" aria-label={label}>
+      {text.split(' · ').map((t) => (
+        <li key={t}>{t}</li>
+      ))}
+    </ul>
+  );
+}
+
 // A row of toggle buttons (one per 3D object) plus the detail of the selected one.
 function Picker({ items, label, item, onItem, hint, renderDetail }) {
   const selected = items.find((i) => i.id === item);
@@ -42,7 +54,7 @@ function Skill({ s }) {
   return (
     <>
       <h3>{s.name}</h3>
-      <p>{s.experience}</p>
+      <Tags text={s.experience} />
       <p>{s.summary}</p>
       {s.links.map((l, i) => (
         <LinkOr key={i} href={l.url} label={l.label}>
@@ -56,8 +68,8 @@ function Skill({ s }) {
 function SideProject({ p }) {
   return (
     <>
+      <p className="kind-badge">{p.kind}</p>
       <h3>{p.title}</h3>
-      <p>{p.kind}</p>
       <p>{p.details}</p>
       {p.link && (
         <a className="content-link" href={p.link} target="_blank" rel="noreferrer">
@@ -197,7 +209,7 @@ function ProjectsList() {
               <Icon name="folder" />
               {p.title}
             </h3>
-            <p>{p.meta}</p>
+            <Tags text={p.meta} />
             <p>{p.summary}</p>
             <LinkOr href={p.link} label="View project">
               [Link to the project]
@@ -209,7 +221,7 @@ function ProjectsList() {
         <Icon name="briefcase" />
         Experience
       </h3>
-      <ul className="content-items">
+      <ul className="content-items timeline">
         {experience.map((job) => (
           <li key={job.id}>
             <h4>{job.role}</h4>
@@ -255,7 +267,7 @@ export default function SectionContent({ id, mode, item, onItem }) {
           {panel ? (
             <Picker items={skills} label="Skills" item={item} onItem={onItem} hint="Pick a book to pull it off the shelf." renderDetail={(s) => <Skill s={s} />} />
           ) : (
-            <ul className="content-items">
+            <ul className="content-items card-grid">
               {skills.map((s) => (
                 <li key={s.id}>
                   <Skill s={s} />
@@ -269,7 +281,7 @@ export default function SectionContent({ id, mode, item, onItem }) {
       return panel ? (
         <Picker items={sideProjects} label="Side projects" item={item} onItem={onItem} hint="Pick a card to flip it over." renderDetail={(p) => <SideProject p={p} />} />
       ) : (
-        <ul className="content-items">
+        <ul className="content-items card-grid">
           {sideProjects.map((p) => (
             <li key={p.id}>
               <SideProject p={p} />

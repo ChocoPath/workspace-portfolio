@@ -111,3 +111,10 @@ export const sectionHues = {
   writing: '#ffe08a',
   contact: '#4ad07a',
 };
+
+// Extra colours for the 2D page (src/ui/FallbackList.jsx sets them as CSS variables).
+export const pageColours = {
+  status: '#4ad07a', // "Open to remote" badge
+  glow: '#6fb3f2', // second glow in the hero background
+  avatarEnd: '#ff6b8a', // avatar gradient: accent → this
+};

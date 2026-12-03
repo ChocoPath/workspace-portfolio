@@ -13,6 +13,8 @@ export const sections = [
     id: 'about',
     label: 'About & skills',
     object: 'Bookshelf',
+    // intro: the line under the heading on the 2D page, where there's no object to click.
+    intro: 'Who I am, where I studied, and the tools I work with every day.',
     description:
       'Each book spine is a skill or tool. Clicking one pulls it off the shelf and opens experience, tools and links.',
     hotspot: [-4.0, 5.05, -2.2],
@@ -22,6 +24,7 @@ export const sections = [
     id: 'wall',
     label: 'Side projects',
     object: 'Corkboard',
+    intro: 'Talks, awards, volunteering and certificates.',
     description: 'Pinned cards for experiments, awards and kind words from clients. Each card flips over for details.',
     hotspot: [-0.1, 5.9, -2.35],
     camera: { position: [-0.1, 5.1, 1.6], target: [-0.1, 5.1, -2.4] },
@@ -30,6 +33,7 @@ export const sections = [
     id: 'projects',
     label: 'Projects',
     object: 'Mac',
+    intro: "Selected projects, where I've worked, and experiments.",
     description:
       'The camera glides into the Mac screen, which becomes a working desktop. Double-click a folder to open a project like an app window, or open Resume.pdf.',
     hotspot: [0, 3.62, -1.8],
@@ -40,6 +44,7 @@ export const sections = [
     id: 'writing',
     label: 'Writing',
     object: 'Sketchbook',
+    intro: 'Notes, case studies and blog posts.',
     description: 'The sketchbook flips open to process notes, case-study write-ups or blog posts.',
     hotspot: [-1.85, 1.8, -1.0],
     camera: { position: [-2.05, 3.0, 0.9], target: [-2.25, 1.6, -1.0] },
@@ -48,6 +53,7 @@ export const sections = [
     id: 'lighting',
     label: 'Day / night',
     object: 'Window',
+    intro: 'Switches the room between daylight and night.',
     description: 'Switches the room between daylight and a warm, lamp-lit night.',
     hotspot: [4.24, 3.05, -2.3],
     camera: null, // toggles theme; camera stays where it is
@@ -56,6 +62,7 @@ export const sections = [
     id: 'contact',
     label: 'Contact',
     object: 'Phone',
+    intro: 'Email me, find me online, or send a message here.',
     description: 'The phone lifts and turns toward you, showing your email, socials and a short message form.',
     hotspot: [3.4, 2.5, -1.5],
     // Frames the phone after it lifts off its stand (Room.jsx, DeskItems).
@@ -70,6 +77,13 @@ export const owner = {
   location: 'Accra, Ghana · Open to remote',
   timeZone: 'Africa/Accra', // the Mac's Calendar shows the owner's local time
 };
+
+// Headline numbers for the top of the 2D page. Each one comes straight from the resume.
+export const highlights = [
+  { value: '99.9%', label: 'microservice uptime kept at Galt Sudoers' },
+  { value: '$2–3k', label: 'cloud spend cut per month' },
+  { value: '50%', label: 'fewer support escalations at WayaMoney' },
+];
 
 // Search and link previews (vite.config.js builds the <head> tags from this, owner and contact).
 // url: where the site is deployed, with a trailing slash. Link previews need it to be exact.
