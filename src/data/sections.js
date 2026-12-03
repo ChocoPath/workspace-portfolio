@@ -334,9 +334,10 @@ export const posts = [1, 2, 3].map((n) => ({
 // email enables the mailto link and the message form.
 export const contact = {
   email: 'quayeworsley@gmail.com',
+  // icon: a generic glyph from src/ui/Icon.jsx (no brand logos).
   socials: [
-    { label: 'LinkedIn', url: 'https://linkedin.com/in/worsley-quaye' },
-    { label: 'GitHub', url: 'https://github.com/ChocoPath' },
-    { label: 'Website', url: 'https://quayeworsley.vercel.app/' },
+    { label: 'LinkedIn', url: 'https://linkedin.com/in/worsley-quaye', icon: 'profile' },
+    { label: 'GitHub', url: 'https://github.com/ChocoPath', icon: 'code' },
+    { label: 'Website', url: 'https://quayeworsley.vercel.app/', icon: 'globe' },
   ],
 };

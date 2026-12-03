@@ -2,12 +2,15 @@
 // so both always show the same content in the same order.
 import { useId, useState } from 'react';
 import { mailtoHref } from './mailto.js';
+import Icon from './Icon.jsx';
 import { about, projects, experience, playground, resume, skills, sideProjects, posts, contact } from '../data/sections.js';
 
-function LinkOr({ href, label, children }) {
+function LinkOr({ href, label, icon = 'external', children }) {
   return href ? (
     <a className="content-link" href={href} target="_blank" rel="noreferrer">
+      {icon !== 'external' && <Icon name={icon} size={16} />}
       {label}
+      {icon === 'external' && <Icon name="external" size={14} className="content-link-arrow" />}
     </a>
   ) : (
     <p className="placeholder">{children}</p>
@@ -71,7 +74,10 @@ function Posts() {
       {posts.map((p) => (
         <li key={p.id}>
           <h3>{p.title}</h3>
-          <p>{p.date}</p>
+          <p className="content-meta">
+            <Icon name="calendar" size={15} />
+            {p.date}
+          </p>
           <p>{p.summary}</p>
           <LinkOr href={p.link} label="Read post">
             [Link to the post]
@@ -101,13 +107,13 @@ function Contact() {
   };
   return (
     <>
-      <LinkOr href={contact.email && `mailto:${contact.email}`} label={contact.email}>
+      <LinkOr href={contact.email && `mailto:${contact.email}`} label={contact.email} icon="mail">
         [your@email]
       </LinkOr>
       <ul className="content-socials">
         {contact.socials.map((s, i) => (
           <li key={i}>
-            <LinkOr href={s.url} label={s.label}>
+            <LinkOr href={s.url} label={s.label} icon={s.icon ?? 'external'}>
               {s.label}
             </LinkOr>
           </li>
@@ -136,11 +142,17 @@ function AboutIntro() {
   return (
     <div className="content-intro">
       <p>{about.summary}</p>
-      <h3>Education</h3>
+      <h3 className="content-subhead">
+        <Icon name="cap" />
+        Education
+      </h3>
       <p>
         {degree}, {school} · {dates}
       </p>
-      <h3>Skills</h3>
+      <h3 className="content-subhead">
+        <Icon name="wrench" />
+        Skills
+      </h3>
     </div>
   );
 }
@@ -181,7 +193,10 @@ function ProjectsList() {
       <ul className="content-items">
         {projects.map((p) => (
           <li key={p.id}>
-            <h3>{p.title}</h3>
+            <h3 className="content-title">
+              <Icon name="folder" />
+              {p.title}
+            </h3>
             <p>{p.meta}</p>
             <p>{p.summary}</p>
             <LinkOr href={p.link} label="View project">
@@ -190,12 +205,16 @@ function ProjectsList() {
           </li>
         ))}
       </ul>
-      <h3>Experience</h3>
+      <h3 className="content-subhead">
+        <Icon name="briefcase" />
+        Experience
+      </h3>
       <ul className="content-items">
         {experience.map((job) => (
           <li key={job.id}>
             <h4>{job.role}</h4>
-            <p>
+            <p className="content-meta">
+              <Icon name="calendar" size={15} />
               {job.company} · {job.dates}
             </p>
             <ul className="content-points">
@@ -206,7 +225,10 @@ function ProjectsList() {
           </li>
         ))}
       </ul>
-      <h3>Playground</h3>
+      <h3 className="content-subhead">
+        <Icon name="flask" />
+        Playground
+      </h3>
       <ul className="content-items">
         {playground.map((item) => (
           <li key={item.id}>

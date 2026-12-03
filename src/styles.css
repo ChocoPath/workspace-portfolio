@@ -144,6 +144,32 @@ body {
 .fallback-section p { margin: 0 0 8px; line-height: 1.55; color: var(--muted); }
 .placeholder { font-style: italic; }
 
+/* Icons (src/ui/Icon.jsx). Section tiles take their colour from sectionHues in theme.js. */
+.icon { flex: none; }
+.fallback-sub { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.fallback-sub-item { display: inline-flex; align-items: center; gap: 6px; }
+.fallback-sub-item .icon { color: var(--accent); }
+.fallback-heading { display: flex; align-items: center; gap: 12px; }
+.section-icon {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  color: var(--hue, var(--accent)); background: color-mix(in srgb, var(--hue, var(--accent)) 16%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--hue, var(--accent)) 40%, var(--line));
+  transition: transform 0.3s ease;
+}
+.fallback-section { border-top: 3px solid color-mix(in srgb, var(--hue, var(--accent)) 55%, var(--line)); }
+.fallback-section:hover .section-icon { transform: rotate(-8deg) scale(1.06); }
+.content-subhead, .content-title, .content-meta { display: flex; align-items: center; gap: 8px; }
+.content-subhead .icon, .content-title .icon { color: var(--hue, var(--accent)); }
+.content-meta .icon { color: var(--muted); opacity: 0.8; }
+.content-link { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.content-link:hover { text-decoration: underline; }
+.content-link-arrow { transition: transform 0.2s ease; }
+.content-link:hover .content-link-arrow { transform: translate(2px, -2px); }
+
+/* The 2D page settles in: each section rises in a little after the one before. */
+.fallback-section, .fallback-resume { animation: rise-in 0.5s ease both; animation-delay: var(--delay, 0ms); }
+@keyframes rise-in { from { opacity: 0; transform: translateY(12px); } }
+
 /* Resume card (2D list): src/ui/SectionContent.jsx ResumeCard. */
 .fallback-resume { width: 100%; }
 .content-items + .resume-card { margin-top: 20px; }
@@ -443,6 +469,9 @@ body {
   .term-caret { animation: none; }
   .mac::after, .hotspot { transition: none; }
   .mac-dock-app, .app-switch, .app-switch-knob, .built-with { transition: none; }
+  .section-icon, .content-link-arrow { transition: none; }
+  .fallback-section, .fallback-resume { animation: none; }
+  .fallback-section:hover .section-icon, .content-link:hover .content-link-arrow { transform: none; }
 }
 
 .fallback-section h3 { margin: 16px 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; }

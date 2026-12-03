@@ -101,3 +101,13 @@ export const desktop = {
   terminalMuted: '#8a93a6',
   terminalRunning: '#4ad07a',
 };
+
+// Icon tile colours for the 2D page's section headings (src/ui/Icon.jsx), keyed by section id.
+// Reuses the sticker palette so the page and the desk feel like one set.
+export const sectionHues = {
+  about: '#6fb3f2',
+  wall: '#ff6b8a',
+  projects: '#ffb86b',
+  writing: '#ffe08a',
+  contact: '#4ad07a',
+};
