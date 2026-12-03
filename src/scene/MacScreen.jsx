@@ -204,10 +204,23 @@ function Desktop({ theme, night, active, reduced, powered = true, soundOn, onTog
     if (id === 'resume') {
       return (
         <Win {...common} title="Resume.pdf" pos={WINDOW_POS.resume}>
-          {resume.url && <p>{resume.summary}</p>}
-          <Placeholder link={resume.url} label="Open Resume.pdf">
+          {resume.url && (
+            <>
+              <p>{resume.summary}</p>
+              <p className="mac-muted">{resume.details}</p>
+            </>
+          )}
+          <Placeholder link={resume.url} label="Open résumé">
             {resume.summary}
           </Placeholder>
+          {resume.downloadUrl && (
+            <>
+              {' · '}
+              <a className="mac-link" href={resume.downloadUrl} rel="noreferrer">
+                Download PDF
+              </a>
+            </>
+          )}
         </Win>
       );
     }

@@ -200,13 +200,14 @@ export const music = {
   spotifyEmbed: null,
 };
 
-// Set url to a PDF in public/ (e.g. '/resume.pdf') to make Resume.pdf open the CV.
-// public/resume.pdf is the owner's résumé with the References section removed (referees'
-// contact details stay private).
+// The owner's live Google Doc (view-only link), so résumé edits show up on the site at once.
+// downloadUrl is Google's PDF export of the same Doc. Keep the Doc free of anything that
+// shouldn't be public: no References section (referees' contact details).
+const RESUME_DOC = 'https://docs.google.com/document/d/1IR5p3_kxWbBVGCIpbQ-pkVvMpJGbNw4ndSzcHFWAuTA';
 export const resume = {
-  url: '/resume.pdf',
-  fileName: 'Quaye-Worsley-Resume.pdf', // name used when downloading
-  details: 'PDF · 5 pages · 112 KB',
+  url: `${RESUME_DOC}/edit?usp=sharing`,
+  downloadUrl: `${RESUME_DOC}/export?format=pdf`,
+  details: 'Google Doc · always up to date',
   summary: 'Experience, projects, education, awards, volunteering and talks. References on request.',
 };
 

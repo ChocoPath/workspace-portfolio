@@ -165,9 +165,11 @@ export function ResumeCard({ headingLevel = 'h4' }) {
         <a className="skip-btn resume-card-btn" href={resume.url} target="_blank" rel="noreferrer">
           View résumé
         </a>
-        <a className="resume-card-btn is-secondary" href={resume.url} download={resume.fileName}>
-          Download PDF
-        </a>
+        {resume.downloadUrl && (
+          <a className="resume-card-btn is-secondary" href={resume.downloadUrl} rel="noreferrer">
+            Download PDF
+          </a>
+        )}
       </div>
     </div>
   );
