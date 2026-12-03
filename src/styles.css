@@ -129,6 +129,42 @@ body {
 .fallback-section p { margin: 0 0 8px; line-height: 1.55; color: var(--muted); }
 .placeholder { font-style: italic; }
 
+/* Résumé card (2D list): src/ui/SectionContent.jsx ResumeCard. */
+.fallback-resume { width: 100%; }
+.content-items + .resume-card { margin-top: 20px; }
+.resume-card {
+  display: flex; align-items: center; gap: 18px; padding: 18px 20px; border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 9%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+}
+.fallback-resume .resume-card { padding: 22px 24px; }
+.resume-card-icon { flex: none; width: 44px; height: 55px; }
+.resume-card-page { fill: var(--text); opacity: 0.95; }
+.resume-card-fold { fill: var(--muted); }
+.resume-card-lines { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.resume-card-text { flex: 1; min-width: 0; }
+.fallback-section .resume-card-title, .fallback-resume .resume-card-title {
+  margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px;
+}
+.fallback-section .resume-card-meta, .resume-card-meta {
+  margin: 2px 0 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--accent);
+}
+.fallback-section .resume-card-summary, .resume-card-summary { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.resume-card-actions { flex: none; display: flex; flex-direction: column; gap: 8px; }
+.resume-card-btn {
+  display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px;
+  border-radius: 20px; font: 600 14px Inter, sans-serif; text-decoration: none; white-space: nowrap;
+}
+.fallback-section a.resume-card-btn, .fallback-resume a.resume-card-btn { color: var(--onAccent); }
+.fallback-section a.resume-card-btn.is-secondary, .fallback-resume a.resume-card-btn.is-secondary,
+.resume-card-btn.is-secondary { color: var(--text); background: transparent; border: 1px solid var(--line); }
+.resume-card-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .resume-card { flex-wrap: wrap; }
+  .resume-card-actions { width: 100%; flex-direction: row; }
+  .resume-card-btn { flex: 1; }
+}
+
 /* Responsive layout. The camera reframes around the panel (src/scene/CameraRig.jsx). */
 .hint-touch { display: none; }
 @media (hover: none) {

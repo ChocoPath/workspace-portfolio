@@ -1,5 +1,5 @@
 import { owner, sections } from '../data/sections.js';
-import SectionContent from './SectionContent.jsx';
+import SectionContent, { ResumeCard } from './SectionContent.jsx';
 
 // The accessible 2D version of the portfolio. Keep in sync with the 3D sections.
 export default function FallbackList({ onBack, canGoBack }) {
@@ -16,6 +16,10 @@ export default function FallbackList({ onBack, canGoBack }) {
             Back to the 3D desk
           </button>
         )}
+        {/* Up front for recruiters; the same card also closes the Projects section, as on the Mac. */}
+        <section className="fallback-resume" aria-label="Résumé">
+          <ResumeCard headingLevel="h2" />
+        </section>
         {content.map((s) => (
           <section key={s.id} className="fallback-section" aria-labelledby={`h-${s.id}`}>
             <h2 id={`h-${s.id}`}>{s.label}</h2>

@@ -205,7 +205,9 @@ export const music = {
 // contact details stay private).
 export const resume = {
   url: '/resume.pdf',
-  summary: 'Five pages: experience, projects, education, awards, volunteering and talks. References on request.',
+  fileName: 'Quaye-Worsley-Resume.pdf', // name used when downloading
+  details: 'PDF · 5 pages · 112 KB',
+  summary: 'Experience, projects, education, awards, volunteering and talks. References on request.',
 };
 
 // Desktop icons, top-right of the screen, in the mockup's order.
